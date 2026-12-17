@@ -4,11 +4,11 @@ try {
   if (!sessionStorage.getItem('umbral-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sessionStorage.setItem('umbral-intro', '1');
     document.documentElement.classList.add('intro-on');
-    // El velo dura 220 ms: el listener se registra aquí para no perder el
+    // El velo dura 1000 ms: el listener se registra aquí para no perder el
     // animationend si umbral.js (al final del body) aún no está enlazado.
     document.addEventListener('animationend', (event) => {
       if (event.animationName === 'introVeil') document.documentElement.classList.remove('intro-on');
     }, true);
-    setTimeout(() => document.documentElement.classList.remove('intro-on'), 600);
+    setTimeout(() => document.documentElement.classList.remove('intro-on'), 1300);
   }
 } catch (e) {}

@@ -17,9 +17,30 @@
       quitarIntro();
     } else {
       introEl.addEventListener('animationend', (e) => { if (e.target === introEl) quitarIntro(); });
-      setTimeout(quitarIntro, 1400);
+      setTimeout(quitarIntro, 1600);
     }
   }
+
+  /* ---------- trazo de carga al cambiar de sección: no bloquea ni se repite al hacer scroll ---------- */
+  const traceEl = $('.trace');
+  let traceTimer = null;
+  const mostrarTrazo = () => {
+    if (!traceEl || reduce) return;
+    traceEl.classList.remove('is-on');
+    void traceEl.offsetWidth;
+    traceEl.classList.add('is-on');
+    clearTimeout(traceTimer);
+    traceTimer = setTimeout(() => traceEl.classList.remove('is-on'), 900);
+  };
+  document.addEventListener('click', (e) => {
+    const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (link && link.getAttribute('href').length > 1) mostrarTrazo();
+  });
+  addEventListener('hashchange', mostrarTrazo);
+
+  /* ---------- salto al contenido: el destino recibe el foco también en Safari ---------- */
+  const mainEl = $('#principal');
+  if (mainEl) mainEl.setAttribute('tabindex', '-1');
 
   /* ---------- portada: la tarjeta aparece tras el primer pintado ---------- */
   const heroEl = $('.hero');
@@ -37,7 +58,16 @@
     toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
     menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); } });
-    matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+    // Tocar fuera del menú lo cierra, como en cualquier panel móvil.
+    document.addEventListener('click', (e) => {
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      if (menu.contains(e.target) || toggle.contains(e.target)) return;
+      setMenu(false);
+    });
+    const mq = matchMedia('(min-width: 901px)');
+    const alEscritorio = (e) => { if (e.matches) setMenu(false); };
+    if (mq.addEventListener) mq.addEventListener('change', alEscritorio);
+    else if (mq.addListener) mq.addListener(alEscritorio);
   }
 
   /* ---------- copiar correo: confirma que la interfaz escuchó ---------- */
@@ -80,33 +110,35 @@
       if (group && !reduce) {
         const sibs = [...group.children].filter((c) => c.hasAttribute('data-reveal'));
         const i = Math.max(0, sibs.indexOf(el));
-        el.style.transitionDelay = `${Math.min(i, 4) * 35}ms`;
+        el.style.transitionDelay = `${Math.min(i, 4) * 60}ms`;
       }
       el.classList.add('is-in');
       const kids = $$('.line', el);
       if (kids.length && !reduce) kids.forEach((k, i) => {
-        k.querySelector('span').style.transitionDelay = `${Math.min(i, 4) * 40}ms`;
+        k.querySelector('span').style.transitionDelay = `${Math.min(i, 4) * 70}ms`;
       });
       io.unobserve(el);
     }
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
   revealEls.forEach((el) => io.observe(el));
 
-  /* ---------- counters: 220 ms, formato estable (1.281 y 65,42) ---------- */
+  /* ---------- counters: 700 ms, formato estable (1.281 y 65,42) ---------- */
   const fmt = (v, dec, plain) => {
     const s = v.toFixed(dec);
     const partes = s.split('.');
     const entero = plain ? partes[0] : partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     return dec ? `${entero},${partes[1]}` : entero;
   };
+  let printing = false;
   const countUp = (el) => {
     const target = parseFloat(el.dataset.count);
     const dec = parseInt(el.dataset.decimals || '0', 10);
     const suffix = el.dataset.suffix || '';
     const plain = 'plain' in el.dataset;
     if (reduce) { el.textContent = fmt(target, dec, plain) + suffix; return; }
-    const dur = 220, t0 = performance.now();
+    const dur = 700, t0 = performance.now();
     const tick = (t) => {
+      if (printing) { el.textContent = fmt(target, dec, plain) + suffix; return; }
       const raw = Math.min(1, (t - t0) / dur);
       const e = 1 - Math.pow(1 - raw, 3);
       const v = raw >= 1 ? target : target * e;
@@ -115,6 +147,14 @@
     };
     requestAnimationFrame(tick);
   };
+  // Al imprimir, las cifras salen siempre en su valor final, nunca a medio contar.
+  addEventListener('beforeprint', () => {
+    printing = true;
+    $$('[data-count]').forEach((el) => {
+      el.textContent = fmt(parseFloat(el.dataset.count), parseInt(el.dataset.decimals || '0', 10), 'plain' in el.dataset) + (el.dataset.suffix || '');
+    });
+  });
+  addEventListener('afterprint', () => { printing = false; });
   const cio = new IntersectionObserver((es) => {
     es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
   }, { threshold: 0.5 });
@@ -125,6 +165,7 @@
   const nav = $('.nav');
   const chapters = $$('.chapters li');
   const sections = chapters.map((li) => document.getElementById(li.dataset.chapter)).filter(Boolean);
+  const navLinks = $$('.nav__links a[href^="#"]');
   let raf = null;
   const onScroll = () => {
     const h = document.documentElement;
@@ -136,6 +177,12 @@
       let idx = -1;
       sections.forEach((s, i) => { if (s.offsetTop <= mid) idx = i; });
       chapters.forEach((li, i) => li.classList.toggle('is-on', i === idx));
+      const activo = idx >= 0 && sections[idx] ? '#' + sections[idx].id : '';
+      navLinks.forEach((a) => {
+        if (a.classList.contains('nav__cta')) return;
+        if (a.getAttribute('href') === activo) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
     }
   };
   addEventListener('scroll', () => {
@@ -377,6 +424,8 @@
 
     if (reduce) {
       escena(escenas[0], 2000);
+      // Un cambio de tamaño limpia el canvas: se vuelve a pintar la escena fija.
+      addEventListener('resize', () => escena(escenas[0], 2000));
     } else {
       let visible = false, t0 = performance.now(), raf2 = null;
       const ciclo = (now) => {
