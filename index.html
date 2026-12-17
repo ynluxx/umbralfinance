@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbral Finance — lecturas con objetivo, stop y motivo</title>
+<meta name="description" content="Umbral lee estructura, volatilidad y recorrido. Publica TP y SL en múltiplos de ATR con su justificación, o se abstiene.">
+<meta name="theme-color" content="#161513">
+<link rel="canonical" href="https://umbralfinance.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Umbral Finance">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://umbralfinance.com/">
+<meta property="og:title" content="Umbral Finance — lecturas con objetivo, stop y motivo">
+<meta property="og:description" content="Umbral lee estructura, volatilidad y recorrido. Publica TP y SL en múltiplos de ATR con su justificación, o se abstiene.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="dark">
+<meta property="og:image" content="https://umbralfinance.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portada de Umbral: el titular y la tarjeta con una lectura en velas de EURUSDT.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Umbral Finance — lecturas con objetivo, stop y motivo">
+<meta name="twitter:description" content="Umbral lee estructura, volatilidad y recorrido. Publica TP y SL en múltiplos de ATR con su justificación, o se abstiene.">
+<meta name="twitter:image" content="https://umbralfinance.com/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preload" href="//UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="//jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="//jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7Motmp5g.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/fuentes.css">
+<link rel="stylesheet" href="/umbral.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://umbralfinance.com/#org","name":"Umbral Finance","url":"https://umbralfinance.com/","email":"umbralfinance@gmail.com","telephone":"+56940971660","logo":"https://umbralfinance.com/logo.png"},{"@type":"WebSite","@id":"https://umbralfinance.com/#site","name":"Umbral Finance","url":"https://umbralfinance.com/","inLanguage":"es","publisher":{"@id":"https://umbralfinance.com/#org"}}]}
+</script>
+<script src="/intro.js"></script>
+<noscript><style>[data-reveal]{opacity:1;transform:none}.line>span{transform:none}.hero .ticket{opacity:1}.intro{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#principal">Saltar al contenido</a>
+<div class="intro" aria-hidden="true">
+  <img class="intro__logo" src="/logo.png" width="64" height="64" alt="">
+  <span class="intro__word">Umbral</span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="telemetry" aria-hidden="true"><span class="telemetry__fill"></span><span class="telemetry__ticks"></span></div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Umbral, inicio">
+    <img class="brand__mark" src="/logo.png" width="22" height="22" alt="">
+    <span>Umbral</span>
+  </a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#que-hace">Qué hace</a>
+    <a href="#como-decide">Cómo decide</a>
+    <a href="#como-se-mide">Cómo se mide</a>
+    <a href="#producto">Producto</a>
+    <a href="#para-quien">Para quién</a>
+    <a class="nav__cta" href="#entrar">Lista de espera</a>
+  </nav>
+  <div class="nav__mobile">
+    <a class="nav__cta" href="#entrar">Lista de espera</a>
+    <button class="nav__toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+      <span class="nav__bar"></span>
+      <span class="nav__bar"></span>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu-movil" aria-label="Secciones">
+  <a href="#que-hace">Qué hace</a>
+  <a href="#como-decide">Cómo decide</a>
+  <a href="#como-se-mide">Cómo se mide</a>
+  <a href="#producto">Producto</a>
+  <a href="#para-quien">Para quién</a>
+  <a class="menu__cta" href="#entrar">Lista de espera</a>
+</div>
+
+<aside class="chapters" aria-hidden="true">
+  <ol>
+    <li data-chapter="que-hace"><span>01</span> Qué hace</li>
+    <li data-chapter="como-decide"><span>02</span> Cómo decide</li>
+    <li data-chapter="como-se-mide"><span>03</span> Cómo se mide</li>
+    <li data-chapter="producto"><span>04</span> Producto</li>
+    <li data-chapter="para-quien"><span>05</span> Para quién</li>
+  </ol>
+</aside>
+
+<main id="principal">
+  <section class="hero" id="portada">
+    <figure class="ticket" aria-hidden="true">
+      <div class="ticket__bar">
+        <span class="ticket__sym">EURUSDT</span>
+        <span class="ticket__meta">diario · ventana 60 velas</span>
+      </div>
+      <canvas class="ticket__chart"></canvas>
+      <figcaption class="ticket__foot">
+        <span class="ticket__k">motivo</span>
+        <span class="ticket__v">rechazo en el mínimo previo, impulso fresco</span>
+      </figcaption>
+    </figure>
+    <div class="hero__inner">
+      <p class="eyebrow" data-reveal>Lectura de precisión · 80 series</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Umbral no</span></span>
+        <span class="line"><span>adivina.</span></span>
+        <span class="line line--accent"><span>Mide.</span></span>
+      </h1>
+      <p class="hero__sub" data-reveal>Lee la estructura, la volatilidad y el recorrido que queda. Publica objetivo y stop en múltiplos de ATR, con el motivo técnico al lado. Y cuando no hay sitio para operar, se calla.</p>
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--primary magnetic" href="#como-se-mide"><span class="btn__text">Ver cómo se mide</span><svg class="btn__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost magnetic" href="#entrar"><span class="btn__text">Entrar a la lista</span></a>
+      </div>
+      <dl class="hero__strip" data-reveal data-stagger>
+        <div><dt>Acierto puro</dt><dd><b data-count="65.42" data-decimals="2" data-suffix=" %">65,42 %</b></dd></div>
+        <div><dt>Aciertos de resueltas</dt><dd><b><span data-count="838">838</span> de <span data-count="1281">1.281</span></b></dd></div>
+        <div><dt>Ventana fija</dt><dd><b><span data-count="60">60</span> velas</b></dd></div>
+        <div><dt>Series</dt><dd><b data-count="80">80</b></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="scope" id="que-hace">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal>01 — Qué hace</p>
+        <h2 class="sec-title"><span class="line"><span>Tres cosas.</span></span><span class="line"><span>Ninguna inventada.</span></span></h2>
+        <p class="sec-lead" data-reveal>Umbral lee estructura, volatilidad y recorrido. Mira el gráfico de 80 series —34 cripto, 24 forex, 10 índices y 12 materias primas— desde 2018 y publica una lectura solo cuando la geometría da sitio. Cuando no lo da, se abstiene y escribe por qué.</p>
+      </header>
+      <div class="cards" data-stagger>
+        <article class="card" data-reveal>
+          <span class="card__num">A</span>
+          <h3>Acierto puro</h3>
+          <p>Cuenta una sola cosa: si el objetivo se toca antes que el stop dentro de una ventana fija de 60 velas. Sin interpretación y sin cambiar la regla después.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__num">B</span>
+          <h3>Recorrido real</h3>
+          <p>Cuánto avanza a favor y cuánto retrocede en contra, medido en ATR. Es lo que dice si el acierto viene de una ventaja o de un objetivo diminuto.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__num">C</span>
+          <h3>Abstenciones con motivo</h3>
+          <p>Cuando el gráfico no da sitio, Umbral no publica una lectura falsa: escribe qué falló. Cada abstención tiene su razón, no una etiqueta vacía.</p>
+        </article>
+      </div>
+
+      <div class="terms-wrap" data-reveal>
+        <p class="eyebrow">Las palabras de una lectura</p>
+        <dl class="terms" data-stagger>
+          <div class="term" data-reveal><dt>Lectura</dt><dd>Una propuesta concreta para un instrumento: dirección, objetivo, stop y el motivo que la sostiene. Si falta una pieza, no hay lectura.</dd></div>
+          <div class="term" data-reveal><dt>TP · objetivo</dt><dd>El nivel donde se da por cumplido el recorrido a favor. Se mide en múltiplos de ATR, no en dinero.</dd></div>
+          <div class="term" data-reveal><dt>SL · stop</dt><dd>El nivel donde la idea deja de tener sentido. Si el precio lo toca antes que el objetivo, la lectura falló.</dd></div>
+          <div class="term" data-reveal><dt>ATR</dt><dd>Una medida de cuánto se mueve un instrumento en una vela. Sirve para expresar objetivo y stop en un tamaño comparable entre series.</dd></div>
+          <div class="term" data-reveal><dt>Invalidación estructural</dt><dd>El nivel del gráfico que rompe la idea: un mínimo o un máximo previo que, si se pierde, anula el motivo de la lectura. El stop se coloca detrás de él.</dd></div>
+          <div class="term" data-reveal><dt>Ventana de 60 velas</dt><dd>El plazo fijo para resolver cada lectura. Si en 60 velas no se toca objetivo ni stop, la lectura no se cuenta como resuelta.</dd></div>
+          <div class="term" data-reveal><dt>Abstención</dt><dd>La decisión de no publicar lectura porque la geometría no alcanza. Lleva escrito su motivo y no se cuenta como acierto ni como fallo.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="decide" id="como-decide">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal>02 — Cómo decide</p>
+        <h2 class="sec-title"><span class="line"><span>Primero el stop.</span></span><span class="line"><span>El objetivo después.</span></span></h2>
+        <p class="sec-lead" data-reveal>El orden importa: el stop va donde la idea deja de tener sentido, no donde duele menos. Si el objetivo no cabe antes del agotamiento, no se publica.</p>
+      </header>
+
+      <ol class="steps" data-stagger>
+        <li data-reveal><span class="steps__n">1</span><div><h3>Estructura</h3><p>Busca los últimos máximos y mínimos relevantes, los rechazos y los tramos ya agotados. Si el impulso que sostiene la idea está viejo, no cuenta.</p></div></li>
+        <li data-reveal><span class="steps__n">2</span><div><h3>Invalidación</h3><p>Pone el stop detrás del nivel que rompe la idea (la invalidación estructural), en múltiplos limpios de ATR: ni un suspiro ni un abismo.</p></div></li>
+        <li data-reveal><span class="steps__n">3</span><div><h3>Recorrido disponible</h3><p>Mide hasta dónde hay sitio antes de que el rango diario se agote. Un objetivo que no cabe no es un objetivo.</p></div></li>
+        <li data-reveal><span class="steps__n">4</span><div><h3>Compuerta de geometría</h3><p>El objetivo tiene que llegar a 0,5 ATR como mínimo y no pasarse del recorrido diario. Si no cumple, se abstiene con el motivo escrito.</p></div></li>
+      </ol>
+
+      <figure class="diagram" data-reveal>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Esquema de una lectura: stop a 1,25 ATR por debajo de la invalidación y objetivo a 0,5 ATR o más por encima.">
+          <defs>
+            <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f4921c" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#f4921c" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g class="diagram__grid" stroke="#f5f2eb" stroke-opacity=".16">
+            <line x1="40" y1="60" x2="600" y2="60"/><line x1="40" y1="120" x2="600" y2="120"/>
+            <line x1="40" y1="180" x2="600" y2="180"/><line x1="40" y1="240" x2="600" y2="240"/>
+          </g>
+          <rect x="40" y="120" width="560" height="60" fill="url(#gA)"/>
+          <path class="diagram__path" d="M40 210 L120 176 L184 192 L248 140 L320 158 L392 118 L448 132 L520 96 L600 108" fill="none" stroke="#f5f2eb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="40" y1="120" x2="600" y2="120" stroke="#f4921c" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <text x="52" y="108" class="diagram__tag" fill="#f4921c" text-anchor="start">TP · 0,5 ATR o más</text>
+          <line x1="40" y1="248" x2="600" y2="248" stroke="#f5f2eb" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="2 5"/>
+          <text x="52" y="238" class="diagram__tag" fill="#f5f2eb" fill-opacity=".9" text-anchor="start">SL · invalidación estructural</text>
+          <text x="40" y="278" class="diagram__note" fill="#f5f2eb" fill-opacity=".82">Recorrido medido en ATR, no en puntos ni en dinero.</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="measure" id="como-se-mide">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal>03 — Cómo se mide</p>
+        <h2 class="sec-title"><span class="line"><span>La cifra es esta.</span></span><span class="line"><span>Y viene con su letra pequeña.</span></span></h2>
+        <p class="sec-lead" data-reveal>Medimos una muestra cerrada de lecturas pasadas. Cada lectura resuelta cuenta como acierto si toca su objetivo antes que su stop, o como fallo si toca el stop antes. Las que no resuelven en 60 velas no entran en el cálculo. Aquí se habla de acierto y de recorrido en ATR, nunca de dinero.</p>
+      </header>
+
+      <div class="figures" data-stagger>
+        <div class="figure figure--big" data-reveal>
+          <p class="figure__label">Acierto puro · medición oficial · 80 series</p>
+          <p class="figure__value"><span data-count="65.42" data-decimals="2" data-suffix=" %">65,42 %</span></p>
+          <p class="figure__note">Toca objetivo antes que stop en 1.281 lecturas resueltas (838 aciertos), ventana de 60 velas.</p>
+        </div>
+        <div class="figure glass" data-reveal>
+          <p class="figure__label">Intervalo de confianza 95 % · medición oficial</p>
+          <p class="figure__value figure__value--sm">62,77 – 67,97 %</p>
+          <p class="figure__hint">Dónde caería el acierto si la medición se repitiera muchas veces.</p>
+        </div>
+        <div class="figure glass" data-reveal>
+          <p class="figure__label">Equilibrio de la geometría · medición oficial</p>
+          <p class="figure__value figure__value--sm">64,1 %</p>
+          <p class="figure__hint">Acierto mínimo que pide la geometría de esa misma muestra.</p>
+        </div>
+      </div>
+
+      <figure class="gauge" data-reveal>
+        <figcaption class="gauge__cap">
+          <span class="gauge__title">La cifra oficial dentro de su horquilla</span>
+          <span class="gauge__sub">Escala de 60 a 70 % de acierto</span>
+        </figcaption>
+        <div class="gauge__plot" aria-hidden="true">
+          <div class="gauge__track">
+            <span class="gauge__band"></span>
+            <span class="gauge__eq"></span>
+            <span class="gauge__pt"></span>
+          </div>
+          <div class="gauge__axis"><span>60 %</span><span>65 %</span><span>70 %</span></div>
+        </div>
+        <ul class="gauge__legend">
+          <li><i class="k k--pt"></i><span>Acierto oficial</span> <b>65,42 %</b></li>
+          <li><i class="k k--eq"></i><span>Equilibrio de la geometría</span> <b>64,1 %</b></li>
+          <li><i class="k k--ci"></i><span>Intervalo de confianza 95 %</span> <b>62,77 – 67,97 %</b></li>
+        </ul>
+        <p class="gauge__note">El intervalo cruza el equilibrio: la diferencia todavía puede ser casualidad. Por eso la página dice que no demuestra ventaja.</p>
+      </figure>
+
+      <div class="facts" data-stagger>
+        <div class="stat" data-reveal><p class="stat__k">Series</p><p class="stat__v" data-count="80">80</p><p class="stat__d"><span data-count="34">34</span> cripto · <span data-count="24">24</span> forex · <span data-count="10">10</span> índices · <span data-count="12">12</span> materias primas</p></div>
+        <div class="stat" data-reveal><p class="stat__k">Histórico</p><p class="stat__v">desde <span data-count="2018" data-plain>2018</span></p><p class="stat__d">Lecturas pasadas, con regla fija y sin cambiarla después.</p></div>
+        <div class="stat" data-reveal><p class="stat__k">Ventana</p><p class="stat__v"><span data-count="60">60</span> velas</p><p class="stat__d">Plazo fijo para tocar objetivo o stop.</p></div>
+        <div class="stat" data-reveal><p class="stat__k">Lecturas resueltas</p><p class="stat__v"><span data-count="838">838</span> de <span data-count="1281">1.281</span></p><p class="stat__d">Aciertos sobre el total que llegó a resolverse.</p></div>
+      </div>
+
+      <div class="honesty" data-reveal>
+        <p><strong>Lo decimos claro:</strong> 65,42 % está 1,32 puntos por encima del equilibrio de su propia geometría, que es 64,1 %. Pero el extremo bajo del intervalo (62,77 %) queda por debajo de ese equilibrio: medido el conjunto con su incertidumbre, la diferencia toca el cero y <strong>no demuestra ventaja</strong>. Preferimos decirlo que maquillarlo.</p>
+        <p class="honesty__fine">Cifra principal: 1.281 lecturas resueltas, 838 aciertos, 80 series, ventana de 60 velas, intervalo 62,77 – 67,97 %, equilibrio 64,1 %. El histórico de 2023 en adelante no se usa para decidir. El tramo de validación final está cerrado hasta su fecha.</p>
+      </div>
+
+      <div class="explain" data-stagger>
+        <div class="explain__item" data-reveal>
+          <h3>Qué es el intervalo de confianza</h3>
+          <p>Con las 1.281 lecturas se observa un acierto de 65,42 %. El intervalo 95 % (62,77 – 67,97 %) dice dónde caería el acierto si la medición se repitiera muchas veces. Es una horquilla con margen de error, no una promesa.</p>
+        </div>
+        <div class="explain__item" data-reveal>
+          <h3>Qué es el equilibrio</h3>
+          <p>Es el acierto mínimo que pide la geometría de esa misma muestra, calculado con la misma fórmula: 64,1 %. Si cada acierto recorre más ATR de lo que cede un fallo, el equilibrio baja; si recorre menos, sube. Se mide en ATR, sin dinero.</p>
+        </div>
+        <div class="explain__item" data-reveal>
+          <h3>Por qué aún no demuestra ventaja</h3>
+          <p>El acierto oficial queda 1,32 puntos sobre su equilibrio, pero el extremo bajo de la horquilla (62,77 %) cae por debajo. Eso significa que la diferencia todavía puede ser casualidad. Decirlo es parte de la medición.</p>
+        </div>
+      </div>
+
+      <!-- Muestra sellada 2018-2022: va aparte, rotulada como distinta de la
+           cifra principal, para que nadie las confunda. -->
+      <div class="apoyo" data-reveal>
+        <p class="apoyo__label">Muestra distinta · sellada 2018-2022 (no es la cifra principal)</p>
+        <p class="apoyo__value">62,4 % <span>en 704 lecturas publicadas (439 aciertos)</span></p>
+        <p class="apoyo__note">Equilibrio de su propia geometría: 67,9 %. El acierto está 5,5 puntos por debajo de ese equilibrio, el de la muestra sellada; medido con su incertidumbre, la diferencia toca el cero. Intervalo 95 %: 58,7 – 65,9 %. Muestra distinta de la principal: no se suma a ella ni la reemplaza. <strong>No demuestra ventaja.</strong></p>
+      </div>
+
+      <!-- Apoyo, no reemplazo: es otra muestra, medida aparte, y va debajo de
+           la cifra principal con su nombre y su fecha. -->
+      <div class="apoyo" data-reveal>
+        <p class="apoyo__label">Muestra distinta · apoyo · historia virgen 2023-2026 · medida el 14-12-2026</p>
+        <p class="apoyo__value">66,57 % <span>en 1.147 aciertos de 1.723 lecturas resueltas</span></p>
+        <p class="apoyo__note">Equilibrio de su propia geometría: 64,24 %. Margen: +2,33 puntos. Intervalo 95 %: 64,31 – 68,76 %; el extremo bajo supera el equilibrio por 0,07 puntos. Con el equilibrio por mediana (66,71 %) quedaría 0,14 puntos por debajo. Muestra distinta de la principal y de la sellada: no se suma a ella ni la reemplaza. <strong>No alcanza a demostrar ventaja.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="product" id="producto">
+    <div class="wrap product__wrap">
+      <div class="product__copy">
+        <p class="eyebrow" data-reveal>04 — Producto</p>
+        <h2 class="sec-title"><span class="line"><span>Así se ve</span></span><span class="line"><span>una lectura.</span></span></h2>
+        <p class="sec-lead" data-reveal>Instrumento, dirección, objetivo y stop en ATR, la relación entre ambos y el motivo técnico. Si algo falta, la lectura no existe.</p>
+        <ul class="ticks" data-reveal>
+          <li>Niveles derivados del gráfico, no inventados</li>
+          <li>Motivo técnico escrito, no una flecha</li>
+          <li>Sin importes, sin lotaje, sin promesas</li>
+        </ul>
+        <p class="product__fine" data-reveal>Ejemplos ilustrativos para mostrar el formato: no son lecturas reales ni recomendaciones.</p>
+      </div>
+
+      <div class="product__side">
+        <div class="panel glass" data-reveal data-tilt>
+          <div class="panel__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i>umbral · lectura en vivo</i></div>
+          <div class="reading">
+            <div class="reading__top">
+              <div>
+                <p class="reading__sym">EURUSD</p>
+                <p class="reading__tf">H1 · tendencia alcista · volatilidad normal</p>
+              </div>
+              <span class="pill">Compra</span>
+            </div>
+            <div class="reading__levels">
+              <div><span>Objetivo</span><b>1,40 ATR</b></div>
+              <div><span>Stop</span><b>1,25 ATR</b></div>
+              <div><span>Relación</span><b>1,12</b></div>
+            </div>
+            <p class="reading__why"><span>Motivo</span> Rechazo en zona de demanda con impulso fresco, sin tramo agotado y con recorrido diario disponible.</p>
+            <div class="reading__foot"><span class="tag tag--ok">Nivel 3 de confluencia</span><span class="tag">Ventana 60 velas</span></div>
+          </div>
+          <div class="panel__glow" aria-hidden="true"></div>
+        </div>
+        <div class="abstain" data-reveal>
+          <div class="abstain__top">
+            <p class="abstain__sym">XAUUSD</p>
+            <span class="pill pill--off">Se abstiene</span>
+          </div>
+          <p class="abstain__why"><span>Motivo</span> Objetivo a 0,2 ATR: no llega al mínimo de 0,5 ATR. No se publica lectura.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who" id="para-quien">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-reveal>05 — Para quién</p>
+        <h2 class="sec-title"><span class="line"><span>No es para todos.</span></span><span class="line"><span>Y está bien.</span></span></h2>
+      </header>
+      <div class="rows" data-stagger>
+        <div class="row" data-reveal><h3>Sí</h3><p>Quien quiere un segundo par de ojos con niveles concretos y sabe que ningún acierto es una promesa: es una medición con su margen.</p></div>
+        <div class="row" data-reveal><h3>También</h3><p>Quien está aprendiendo y quiere ver por qué una entrada se sostiene o se descarta, con el motivo escrito al lado del nivel.</p></div>
+        <div class="row row--no" data-reveal><h3>No</h3><p>Quien busca una señal infalible, un bot que opere solo o alguien que le asegure ganancias. Umbral se abstiene más de lo que publica.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="enter" id="entrar">
+    <div class="wrap enter__wrap">
+      <h2 class="enter__title"><span class="line"><span>Te aviso cuando</span></span><span class="line"><span>abra.</span></span></h2>
+      <p class="enter__sub" data-reveal>Escríbeme y te aviso una vez, cuando el dominio esté arriba. Se abre tu correo con el mensaje listo para enviar. Nada de listas de terceros.</p>
+      <div class="enter__actions" data-reveal>
+        <a class="btn btn--primary magnetic" href="mailto:umbralfinance@gmail.com?subject=Lista%20de%20espera%20de%20Umbral&amp;body=Hola%2C%20quiero%20entrar%20a%20la%20lista%20de%20espera%20de%20Umbral.%20Mi%20correo%20es%3A%20"><span class="btn__text">Escribir mi correo</span></a>
+        <a class="btn btn--ghost wa" href="https://wa.me/56940971660" target="_blank" rel="noopener"><svg class="btn__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.6-4A8 8 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.2c.3 2.4 2.2 4.4 4.6 4.8l1-1.3 1.6.8-.4 1.4c-2.9.6-6.6-2.6-7.4-6.1l1.4-.4.8 1.6-1.6.2Z" fill="currentColor"/></svg><span class="btn__text">Escribir por WhatsApp</span></a>
+        <button class="btn btn--ghost copy" type="button" data-copy="umbralfinance@gmail.com"><span class="btn__text">Copiar correo</span></button>
+      </div>
+      <p class="copy__status" role="status" aria-live="polite"></p>
+      <p class="enter__mail">o escríbeme directo a <a href="mailto:umbralfinance@gmail.com">umbralfinance@gmail.com</a></p>
+      <p class="enter__wa">WhatsApp: <a href="https://wa.me/56940971660" target="_blank" rel="noopener">+56 9 4097 1660</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__wrap">
+    <div class="foot__brand">
+      <img src="/logo.png" width="18" height="18" alt="">
+      <span>Umbral</span>
+    </div>
+    <p class="foot__legal">Lectura de precisión. No entrega asesoría financiera ni garantiza resultados. Las cifras corresponden a medición histórica cerrada y no anticipan el futuro.</p>
+    <div class="foot__end">
+      <p class="foot__meta"><a href="mailto:umbralfinance@gmail.com">umbralfinance@gmail.com</a><span class="foot__dot" aria-hidden="true">·</span><a href="https://wa.me/56940971660" target="_blank" rel="noopener">WhatsApp +56 9 4097 1660</a><span class="foot__dot" aria-hidden="true">·</span><span>umbralfinance.com</span></p>
+      <a class="foot__top" href="#top">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/umbral.js"></script>
+</body>
+</html>

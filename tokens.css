@@ -1,0 +1,61 @@
+/* Umbral · tokens visuales en un solo lugar (FASE 14).
+   Colores, acentos, radios, espaciados y movimiento del panel y del sitio
+   público. Los componentes no improvisan valores: leen estas variables. */
+:root {
+  /* --- Panel del analista: superficies oscuras controladas --- */
+  --bg: #0B0E14;
+  --panel: #10151E;
+  --panel-2: #151B26;
+  --line: rgba(150, 172, 200, 0.14);
+  --text: #E6EDF7;
+  --muted: #A7B6C9;
+  --blue: #8bbcff;
+  --green: #2ee6a8;
+  --red: #ff7b87;
+  --amber: #f6c35c;
+  --orange: #F0A42A;
+  --orange-soft: rgba(240, 164, 42, 0.12);
+  --orange-line: rgba(240, 164, 42, 0.42);
+
+  /* --- Sitio público: papel oscuro cálido y acento reservado --- */
+  --ink: #161513;
+  --ink-2: #1d1b18;
+  --accent: #f4921c;
+  --accent-soft: rgba(244, 146, 28, 0.12);
+  --cream: #f5f2eb;
+  --cream-dim: rgba(245, 242, 235, 0.66);
+  --cream-faint: rgba(245, 242, 235, 0.14);
+
+  /* --- Tipografía --- */
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* --- Radios y espaciado --- */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --radius-lg: 18px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --pad: clamp(20px, 5vw, 72px);
+  --max: 1240px;
+  --chrome-h: 190px;
+
+  /* --- Movimiento: 120-240 ms, sin rebotes --- */
+  --dur-fast: 120ms;
+  --dur: 160ms;
+  --dur-med: 200ms;
+  --dur-slow: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --fast: 160ms;
+  --med: 200ms;
+  --slow: 220ms;
+
+  /* --- Elevación --- */
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.03), 0 24px 48px -32px rgba(0, 0, 0, 0.9);
+}
