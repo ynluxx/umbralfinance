@@ -17,6 +17,25 @@ try {
    (ola en canvas, cinta de datos, marca del pie), lo completa al cargar.
    En la copia local el marcado ya está y esta función no hace nada. */
 document.addEventListener('DOMContentLoaded', () => {
+  try {
+    /* Fondo tinta antes del primer pintado y favicon vectorial. */
+    document.documentElement.style.background = '#0f0e0c';
+    if (!document.querySelector('link[href="favicon.svg"]')) {
+      const ico = document.createElement('link');
+      ico.rel = 'icon'; ico.type = 'image/svg+xml'; ico.href = 'favicon.svg';
+      document.head.appendChild(ico);
+    }
+    /* El diagrama publicado sin clases recibe las que anima diagrama.css. */
+    const dia = document.querySelector('.diagram');
+    if (dia) {
+      const rect = dia.querySelector('svg > rect');
+      if (rect && !rect.classList.contains('diagram__band')) rect.classList.add('diagram__band');
+      const tp = dia.querySelector('svg > line[stroke-dasharray="6 5"]');
+      if (tp && !tp.classList.contains('diagram__tp')) tp.classList.add('diagram__tp');
+      const tpLabel = dia.querySelector('svg > text:first-of-type');
+      if (tpLabel && !tpLabel.classList.contains('diagram__tp-label')) tpLabel.classList.add('diagram__tp-label');
+    }
+  } catch (e) {}
   const hero = document.querySelector('.hero');
   if (!hero || hero.querySelector('.hero__wave')) return;
   try {
@@ -58,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const fine = document.querySelector('.honesty__fine');
     if (fine) fine.textContent = fine.textContent.replace('El tramo de validación final está cerrado hasta su fecha.', 'El tramo de validación final (Holdout V5) está intacto hasta 2027-01-15.');
+    document.documentElement.style.background = '#0f0e0c';
     const s = document.createElement('script');
     s.src = 'cine.js'; s.defer = true; document.body.appendChild(s);
   } catch (e) {}

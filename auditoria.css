@@ -49,3 +49,8 @@
   .menu{background:#12110f;-webkit-backdrop-filter:none;backdrop-filter:none}
   .measure .figure.glass,.measure .gauge{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+/* Sin JavaScript: el diagrama queda completo y quieto también en el sitio publicado. */
+@media (scripting:none){
+  .diagram__path{stroke-dashoffset:0!important;transition:none!important}
+  .diagram svg>rect,.diagram__band,.diagram svg>line:first-of-type,.diagram__tp,.diagram svg>text:first-of-type,.diagram__tp-label{opacity:1!important;transition:none!important}
+}
