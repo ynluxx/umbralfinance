@@ -36,10 +36,10 @@
 <link rel="stylesheet" href="fuentes.css">
 <link rel="stylesheet" href="umbral.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["Organization","FinancialService"],"@id":"https://umbralfinance.com/#org","name":"Umbral Finance","url":"https://umbralfinance.com/","description":"Analizador técnico que publica lecturas con TP y SL visibles en múltiplos de ATR, o se abstiene con su motivo. Acierto medido en público.","serviceType":"Análisis técnico de mercados financieros","knowsAbout":["Análisis técnico","Mercados financieros","Trading"],"areaServed":{"@type":"Place","name":"Mundial"},"availableLanguage":"es","email":"hola@umbralfinance.com","telephone":"+56940971660","logo":"https://umbralfinance.com/logo.png","sameAs":["https://www.instagram.com/umbralfinance","https://www.tiktok.com/@umbral.finance"]},{"@type":"WebSite","@id":"https://umbralfinance.com/#site","name":"Umbral Finance","url":"https://umbralfinance.com/","inLanguage":"es","publisher":{"@id":"https://umbralfinance.com/#org"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://umbralfinance.com/#org","name":"Umbral Finance","url":"https://umbralfinance.com/","description":"Analizador técnico que publica lecturas con TP y SL visibles en múltiplos de ATR, o se abstiene con su motivo. Acierto medido en público.","email":"hola@umbralfinance.com","telephone":"+56940971660","logo":"https://umbralfinance.com/logo.png","sameAs":["https://www.instagram.com/umbralfinance","https://www.tiktok.com/@umbral.finance"]},{"@type":"WebSite","@id":"https://umbralfinance.com/#site","name":"Umbral Finance","url":"https://umbralfinance.com/","inLanguage":"es","publisher":{"@id":"https://umbralfinance.com/#org"}}]}
 </script>
 <script src="intro.js"></script>
-<noscript><style>[data-reveal]{opacity:1;transform:none}.line>span{transform:none}.hero .ticket{opacity:1}.intro{display:none}</style></noscript>
+<noscript><style>[data-reveal]{opacity:1;transform:none}.line>span{transform:none}.hero .ticket{opacity:1}.intro{display:none}.tech__wrap{grid-template-rows:1fr}.tech__icon,.prod-switch,.chapters{display:none}.prod-states{display:block}.prod-state{position:static;opacity:1;visibility:visible;transform:none;margin-top:12px}.gauge__band{transform:scaleX(1)}.gauge__eq,.gauge__pt{opacity:1}.funnel__bar{transform:scaleX(var(--w))}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#principal">Saltar al contenido</a>
@@ -95,6 +95,7 @@
 </nav>
 
 <aside class="chapters" aria-hidden="true">
+  <span class="chapters__rail"><span class="chapters__ind"></span></span>
   <ol>
     <li data-chapter="que-hace"><span>01</span> Qué hace</li>
     <li data-chapter="como-decide"><span>02</span> Cómo decide</li>
@@ -146,24 +147,24 @@
         <p class="sec-lead" data-reveal>Umbral es un analizador técnico: lee estructura, volatilidad y recorrido en 80 series hoy —34 cripto, 24 forex, 10 índices y 12 materias primas— desde 2018. Publica TP y SL visibles solo cuando la geometría da sitio; cuando no lo da, se abstiene y escribe por qué. La cobertura actual de 80 instrumentos se puede ampliar a más instrumentos y áreas: no es un límite fijo.</p>
       </header>
       <div class="cards" data-stagger>
-        <article class="card" data-reveal>
+        <article class="card spot" data-reveal>
           <span class="card__num">A</span>
           <h3>Acierto puro</h3>
           <p>Cuenta una sola cosa: si el objetivo se toca antes que el stop dentro de una ventana fija de 60 velas. Sin interpretación y sin cambiar la regla después.</p>
         </article>
-        <article class="card" data-reveal>
+        <article class="card spot" data-reveal>
           <span class="card__num">B</span>
           <h3>Recorrido real</h3>
           <p>Cuánto avanza a favor y cuánto retrocede en contra, medido en ATR. Es lo que dice si el acierto viene de una ventaja o de un objetivo diminuto.</p>
         </article>
-        <article class="card" data-reveal>
+        <article class="card spot" data-reveal>
           <span class="card__num">C</span>
           <h3>Abstenciones con motivo</h3>
           <p>Cuando el gráfico no da sitio, Umbral no publica una lectura falsa: escribe qué falló. Cada abstención tiene su razón, no una etiqueta vacía.</p>
         </article>
       </div>
 
-      <div class="coverage" data-reveal>
+      <div class="coverage spot" data-reveal>
         <p class="eyebrow">Cobertura actual · ampliable</p>
         <p class="coverage__lead">Hoy son <strong>80 instrumentos</strong>: 34 cripto, 24 forex, 10 índices y 12 materias primas. No es un límite fijo: la cobertura se puede ampliar a más instrumentos y áreas.</p>
       </div>
@@ -249,7 +250,7 @@
 
   <section class="measure" id="como-se-mide">
     <div class="wrap">
-      <header class="sec-head">
+      <header class="sec-head measure__head" data-reveal>
         <p class="eyebrow" data-reveal>03 — Cómo se mide</p>
         <h2 class="sec-title"><span class="line"><span>La cifra es esta.</span></span><span class="line"><span>Y viene con su letra pequeña.</span></span></h2>
         <p class="sec-lead" data-reveal>Medimos una muestra cerrada de lecturas pasadas. Cada lectura resuelta cuenta como acierto si toca su objetivo antes que su stop, o como fallo si toca el stop antes. Las que no resuelven en 60 velas no entran en el cálculo. Aquí se habla de acierto y de recorrido en ATR, nunca de dinero.</p>
@@ -261,19 +262,19 @@
           <p class="figure__value"><span data-count="65.42" data-decimals="2" data-suffix=" %">65,42 %</span></p>
           <p class="figure__note">Toca objetivo antes que stop en 1.281 lecturas resueltas (838 aciertos), ventana de 60 velas.</p>
         </div>
-        <div class="figure glass" data-reveal>
+        <div class="figure glass spot" data-reveal>
           <p class="figure__label">Intervalo de confianza 95 % · medición oficial</p>
           <p class="figure__value figure__value--sm">62,77 – 67,97 %</p>
           <p class="figure__hint">Dónde caería el acierto si la medición se repitiera muchas veces.</p>
         </div>
-        <div class="figure glass" data-reveal>
+        <div class="figure glass spot" data-reveal>
           <p class="figure__label">Umbral geométrico de equilibrio · medición oficial</p>
           <p class="figure__value figure__value--sm">64,10 %</p>
           <p class="figure__hint">No es tasa de acierto ni meta: es el acierto mínimo que pide la geometría de esa misma muestra (razón global).</p>
         </div>
       </div>
 
-      <figure class="gauge" data-reveal>
+      <figure class="gauge" data-reveal data-spot>
         <figcaption class="gauge__cap">
           <span class="gauge__title">La cifra oficial dentro de su horquilla</span>
           <span class="gauge__sub">Escala de 60 a 70 % de acierto</span>
@@ -323,7 +324,7 @@
 
       <!-- Muestra sellada 2018-2022: va aparte, rotulada como distinta de la
            cifra principal, para que nadie las confunda. -->
-      <div class="apoyo" data-reveal>
+      <div class="apoyo spot" data-reveal>
         <p class="apoyo__label">Muestra distinta · sellada 2018-2022 (no es la cifra principal)</p>
         <p class="apoyo__value">62,4 % <span>en 704 lecturas publicadas (439 aciertos)</span></p>
         <p class="apoyo__note">Equilibrio de su propia geometría: 67,9 %. El acierto está 5,5 puntos por debajo de ese equilibrio, el de la muestra sellada; medido con su incertidumbre, la diferencia toca el cero. Intervalo 95 %: 58,7 – 65,9 %. Muestra distinta de la principal: no se suma a ella ni la reemplaza. <strong>No demuestra ventaja.</strong></p>
@@ -331,12 +332,19 @@
 
       <!-- Apoyo, no reemplazo: es otra muestra, medida aparte, y va debajo de
            la cifra principal con su nombre y su fecha. -->
-      <div class="apoyo" data-reveal>
+      <div class="apoyo spot" data-reveal>
         <p class="apoyo__label">Muestra distinta · apoyo · historia virgen 2023-2026 · medida el 14-12-2026</p>
         <p class="apoyo__value">66,57 % <span>en 1.147 aciertos de 1.723 lecturas resueltas</span></p>
         <p class="apoyo__note">Equilibrio de su propia geometría: 64,24 %. Margen: +2,33 puntos. Intervalo 95 %: 64,31 – 68,76 %; el extremo bajo supera el equilibrio por 0,07 puntos. Con el equilibrio por mediana (66,71 %) quedaría 0,14 puntos por debajo. Muestra distinta de la principal y de la sellada: no se suma a ella ni la reemplaza. <strong>No alcanza a demostrar ventaja.</strong></p>
       </div>
 
+      <div class="tech" data-tech>
+        <button class="tech__toggle" type="button" aria-expanded="false" aria-controls="detalle-tecnico">
+          <span class="tech__label">Detalle técnico · TP1, embudo, MFE/MAE y muestra</span>
+          <svg class="tech__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="tech__wrap" id="detalle-tecnico">
+          <div class="tech__inner">
       <div class="cifras" data-stagger>
         <div class="cifra" data-reveal>
           <p class="cifra__label">Métrica complementaria de primer toque · TP1 a 0,50 ATR (no es la cifra principal)</p>
@@ -346,8 +354,13 @@
         </div>
         <div class="cifra" data-reveal>
           <p class="cifra__label">Embudo de las 1.281 lecturas resueltas</p>
-          <p class="cifra__value">838 / 47 / 396</p>
+          <p class="cifra__value" data-count-list="838,47,396">838 / 47 / 396</p>
           <p class="cifra__note">838 alcanzan TP2 · 47 solo TP1 · 396 no alcanzan TP1 ni TP2. Suma 1.281. Empate = fallo.</p>
+          <div class="funnel" aria-hidden="true">
+            <span class="funnel__row"><span class="funnel__track"><i class="funnel__bar" style="--w:.654"></i></span><em>TP2 · 838</em></span>
+            <span class="funnel__row"><span class="funnel__track"><i class="funnel__bar funnel__bar--mid" style="--w:.037"></i></span><em>Solo TP1 · 47</em></span>
+            <span class="funnel__row"><span class="funnel__track"><i class="funnel__bar funnel__bar--off" style="--w:.309"></i></span><em>Sin TP1 · 396</em></span>
+          </div>
           <p class="cifra__src">Fuente: estudio TP2/embudo del 17-12-2026 (RESULTADO-TP2-EMBUDO-2026-12-17.json).</p>
         </div>
         <div class="cifra" data-reveal>
@@ -367,6 +380,9 @@
           <p class="cifra__value">0 de 91</p>
           <p class="cifra__note">0 de 91 instrumentos con 100 resueltas propias; el más corto tiene 1. La medición aparte reúne lecturas de 91 instrumentos.</p>
           <p class="cifra__src">Fuente: estado-80.json · medicion-aparte-2026-12-15.json.</p>
+        </div>
+      </div>
+          </div>
         </div>
       </div>
       <p class="cifras__note" data-reveal><strong>El experimento global no demuestra ventaja.</strong> Las cifras de esta página son mediciones históricas cerradas, con su muestra, su intervalo y sus límites; no son una promesa ni una tasa futura.</p>
@@ -389,32 +405,43 @@
       </div>
 
       <div class="product__side">
-        <div class="panel glass" data-reveal data-tilt>
-          <div class="panel__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i>umbral · lectura de ejemplo</i></div>
-          <div class="reading">
-            <div class="reading__top">
-              <div>
-                <p class="reading__sym">EURUSD</p>
-                <p class="reading__tf">H1 · tendencia alcista · volatilidad normal</p>
-              </div>
-              <span class="pill">Compra</span>
-            </div>
-            <div class="reading__levels">
-              <div><span>Objetivo</span><b>1,40 ATR</b></div>
-              <div><span>Stop</span><b>1,25 ATR</b></div>
-              <div><span>Relación</span><b>1,12</b></div>
-            </div>
-            <p class="reading__why"><span>Motivo</span> Rechazo en zona de demanda con impulso fresco, sin tramo agotado y con recorrido diario disponible.</p>
-            <div class="reading__foot"><span class="tag tag--ok">Nivel 3 de confluencia</span><span class="tag">Ventana 60 velas</span></div>
-          </div>
-          <div class="panel__glow" aria-hidden="true"></div>
+        <div class="prod-switch" role="tablist" aria-label="Ejemplos de lectura y abstención" data-tabs data-active="0">
+          <span class="prod-switch__pill" aria-hidden="true"></span>
+          <button class="prod-switch__btn is-active" type="button" role="tab" id="tab-lectura" aria-selected="true" aria-controls="estado-lectura" tabindex="0">Lectura · EURUSD</button>
+          <button class="prod-switch__btn" type="button" role="tab" id="tab-abstencion" aria-selected="false" aria-controls="estado-abstencion" tabindex="-1">Abstención · USDJPY</button>
         </div>
-        <div class="abstain" data-reveal>
-          <div class="abstain__top">
-            <p class="abstain__sym">XAUUSD</p>
-            <span class="pill pill--off">Se abstiene</span>
+        <div class="prod-states">
+          <div class="prod-state is-active" id="estado-lectura" role="tabpanel" aria-labelledby="tab-lectura" data-state="0">
+            <div class="panel glass spot" data-tilt>
+              <div class="panel__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><i>umbral · lectura de ejemplo</i></div>
+              <div class="reading">
+                <div class="reading__top">
+                  <div>
+                    <p class="reading__sym">EURUSD</p>
+                    <p class="reading__tf">H1 · tendencia alcista · volatilidad normal</p>
+                  </div>
+                  <span class="pill">Compra</span>
+                </div>
+                <div class="reading__levels">
+                  <div><span>Objetivo</span><b>1,40 ATR</b></div>
+                  <div><span>Stop</span><b>1,25 ATR</b></div>
+                  <div><span>Relación</span><b>1,12</b></div>
+                </div>
+                <p class="reading__why"><span>Motivo</span> Rechazo en zona de demanda con impulso fresco, sin tramo agotado y con recorrido diario disponible.</p>
+                <div class="reading__foot"><span class="tag tag--ok">Nivel 3 de confluencia</span><span class="tag">Ventana 60 velas</span></div>
+              </div>
+              <div class="panel__glow" aria-hidden="true"></div>
+            </div>
           </div>
-          <p class="abstain__why"><span>Motivo</span> Objetivo a 0,2 ATR: no llega al mínimo de 0,5 ATR. No se publica lectura.</p>
+          <div class="prod-state" id="estado-abstencion" role="tabpanel" aria-labelledby="tab-abstencion" data-state="1" aria-hidden="true" inert>
+            <div class="abstain">
+              <div class="abstain__top">
+                <p class="abstain__sym">USDJPY</p>
+                <span class="pill pill--off">Se abstiene</span>
+              </div>
+              <p class="abstain__why"><span>Motivo</span> Objetivo a 0,2 ATR: no llega al mínimo de 0,5 ATR. No se publica lectura.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -471,6 +498,9 @@
   </div>
 </footer>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="umbral.js"></script>
 </body>
 </html>

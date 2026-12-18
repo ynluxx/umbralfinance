@@ -51,6 +51,11 @@
   --dur-slow: 240ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 120ms;
+  --dur-ui: 200ms;
+  --dur-data: 480ms;
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --fast: 160ms;
   --med: 200ms;

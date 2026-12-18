@@ -4,6 +4,7 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const motion = { gsap: false, tab: null };
 
   /* ---------- velo de entrada: se quita solo; nunca tapa sin JS ---------- */
   const introEl = $('.intro');
@@ -100,7 +101,7 @@
     });
   }
 
-  /* ---------- reveals: una sola vez, escalonado por grupo ---------- */
+  /* ---------- reveals: una sola vez, escalonado apretado por grupo ---------- */
   const revealEls = $$('[data-reveal], .sec-title, .hero__title, .enter__title');
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -110,39 +111,102 @@
       if (group && !reduce) {
         const sibs = [...group.children].filter((c) => c.hasAttribute('data-reveal'));
         const i = Math.max(0, sibs.indexOf(el));
-        el.style.transitionDelay = `${Math.min(i, 4) * 60}ms`;
+        el.style.transitionDelay = `${Math.min(i, 4) * 48}ms`;
       }
       el.classList.add('is-in');
       const kids = $$('.line', el);
       if (kids.length && !reduce) kids.forEach((k, i) => {
-        k.querySelector('span').style.transitionDelay = `${Math.min(i, 4) * 70}ms`;
+        k.querySelector('span').style.transitionDelay = `${Math.min(i, 4) * 55}ms`;
       });
       io.unobserve(el);
     }
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
   revealEls.forEach((el) => io.observe(el));
 
-  /* ---------- counters: 700 ms, formato estable (1.281 y 65,42) ---------- */
+  /* ---------- 03: acordeón técnico ---------- */
+  $$('[data-tech]').forEach((box) => {
+    const btn = $('.tech__toggle', box);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const open = box.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      if (typeof medirScroll === 'function') medirScroll();
+    });
+  });
+
+  /* ---------- 04: lectura / abstención con pill deslizante ---------- */
+  $$('[data-tabs]').forEach((tabs) => {
+    const btns = $$('.prod-switch__btn', tabs);
+    const root = tabs.closest('.product__side') || tabs.parentElement;
+    const states = $$('.prod-state', root);
+    const setTab = (i, focus) => {
+      tabs.dataset.active = String(i);
+      btns.forEach((b, j) => {
+        const on = j === i;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        if (on && focus) b.focus();
+      });
+      states.forEach((s, j) => {
+        const on = j === i;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', String(!on));
+        if ('inert' in s) s.inert = !on;
+      });
+      if (motion.tab) motion.tab(i);
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => setTab(i));
+      b.addEventListener('keydown', (e) => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        let n = i;
+        if (e.key === 'ArrowRight') n = (i + 1) % btns.length;
+        if (e.key === 'ArrowLeft') n = (i - 1 + btns.length) % btns.length;
+        if (e.key === 'Home') n = 0;
+        if (e.key === 'End') n = btns.length - 1;
+        setTab(n, true);
+      });
+    });
+    setTab(0);
+  });
+
+  /* ---------- counters: 580 ms con salida exponencial, formato estable ---------- */
   const fmt = (v, dec, plain) => {
     const s = v.toFixed(dec);
     const partes = s.split('.');
     const entero = plain ? partes[0] : partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     return dec ? `${entero},${partes[1]}` : entero;
   };
+  const expoOut = (x) => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
   let printing = false;
+  const finalList = (el) => (el.dataset.countList || '').split(',').map((n) => fmt(parseFloat(n), 0, true)).join(' / ');
+  const countList = (el) => {
+    const nums = (el.dataset.countList || '').split(',').map(parseFloat);
+    if (reduce || printing || (el.closest && el.closest('.hero'))) { el.textContent = finalList(el); return; }
+    const dur = 580, t0 = performance.now();
+    const tick = (t) => {
+      if (printing) { el.textContent = finalList(el); return; }
+      const raw = Math.min(1, (t - t0) / dur);
+      const k = expoOut(raw);
+      el.textContent = nums.map((n) => fmt(n * k, 0, true)).join(' / ');
+      if (raw < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
   const countUp = (el) => {
     const target = parseFloat(el.dataset.count);
     const dec = parseInt(el.dataset.decimals || '0', 10);
     const suffix = el.dataset.suffix || '';
     const plain = 'plain' in el.dataset;
-    if (reduce) { el.textContent = fmt(target, dec, plain) + suffix; return; }
-    const dur = 700, t0 = performance.now();
+    if (reduce || printing || (el.closest && el.closest('.hero'))) { el.textContent = fmt(target, dec, plain) + suffix; return; }
+    const dur = 580, t0 = performance.now();
     const tick = (t) => {
       if (printing) { el.textContent = fmt(target, dec, plain) + suffix; return; }
       const raw = Math.min(1, (t - t0) / dur);
-      const e = 1 - Math.pow(1 - raw, 3);
-      const v = raw >= 1 ? target : target * e;
-      el.textContent = fmt(v, dec, plain) + suffix;
+      const k = expoOut(raw);
+      el.textContent = fmt(raw >= 1 ? target : target * k, dec, plain) + suffix;
       if (raw < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -153,43 +217,91 @@
     $$('[data-count]').forEach((el) => {
       el.textContent = fmt(parseFloat(el.dataset.count), parseInt(el.dataset.decimals || '0', 10), 'plain' in el.dataset) + (el.dataset.suffix || '');
     });
+    $$('[data-count-list]').forEach((el) => { el.textContent = finalList(el); });
   });
   addEventListener('afterprint', () => { printing = false; });
   const cio = new IntersectionObserver((es) => {
-    es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      if (e.target.hasAttribute('data-count-list')) countList(e.target);
+      else countUp(e.target);
+      cio.unobserve(e.target);
+    });
   }, { threshold: 0.5 });
   $$('[data-count]').forEach((el) => cio.observe(el));
+  $$('[data-count-list]').forEach((el) => cio.observe(el));
 
   /* ---------- telemetry + nav + chapters ---------- */
   const fill = $('.telemetry__fill');
   const nav = $('.nav');
   const chapters = $$('.chapters li');
+  const chapterInd = $('.chapters__ind');
   const sections = chapters.map((li) => document.getElementById(li.dataset.chapter)).filter(Boolean);
   const navLinks = $$('.nav__links a[href^="#"]');
   let raf = null;
-  const onScroll = () => {
+  let secTops = [], chapCenters = [], scrollMax = 1;
+  const medirScroll = () => {
+    secTops = sections.map((s) => s.offsetTop);
+    chapCenters = chapters.map((li) => li.offsetTop + li.offsetHeight / 2);
+    scrollMax = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+  };
+  const actualizarCabecera = () => {
     const h = document.documentElement;
-    const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    const p = h.scrollTop / scrollMax;
     if (fill) fill.style.transform = `scaleX(${p})`;
     if (nav) nav.classList.toggle('is-stuck', h.scrollTop > 40);
-    if (sections.length) {
-      const mid = h.scrollTop + innerHeight * 0.45;
-      let idx = -1;
-      sections.forEach((s, i) => { if (s.offsetTop <= mid) idx = i; });
-      chapters.forEach((li, i) => li.classList.toggle('is-on', i === idx));
-      const activo = idx >= 0 && sections[idx] ? '#' + sections[idx].id : '';
-      navLinks.forEach((a) => {
-        if (a.classList.contains('nav__cta')) return;
-        if (a.getAttribute('href') === activo) a.setAttribute('aria-current', 'location');
-        else a.removeAttribute('aria-current');
-      });
+  };
+  const actualizarCapitulos = () => {
+    if (!sections.length) return;
+    const h = document.documentElement;
+    const mid = h.scrollTop + innerHeight * 0.45;
+    let idx = -1;
+    sections.forEach((s, i) => { if (secTops[i] <= mid) idx = i; });
+    chapters.forEach((li, i) => li.classList.toggle('is-on', i === idx));
+    const activo = idx >= 0 && sections[idx] ? '#' + sections[idx].id : '';
+    navLinks.forEach((a) => {
+      if (a.classList.contains('nav__cta')) return;
+      if (a.getAttribute('href') === activo) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    /* Indicador continuo: sigue la posición real entre secciones con translate + scaleY. */
+    if (chapterInd && chapters.length) {
+      let f = 0;
+      if (idx >= 0) {
+        if (idx >= sections.length - 1) f = sections.length - 1;
+        else {
+          const a = secTops[idx];
+          const b = secTops[idx + 1];
+          f = idx + Math.min(1, Math.max(0, (mid - a) / Math.max(1, b - a)));
+        }
+      }
+      f = Math.max(0, Math.min(chapters.length - 1, f));
+      const lo = Math.floor(f), hi = Math.min(chapters.length - 1, lo + 1);
+      const y = chapCenters[lo] + (chapCenters[hi] - chapCenters[lo]) * (f - lo) - 7;
+      const cerca = 1 - Math.min(1, Math.abs(f - Math.round(f)) * 2);
+      const esc = 0.82 + 0.18 * cerca;
+      if (motion.gsap && window.gsap) window.gsap.set(chapterInd, { y: Math.round(y * 100) / 100, scaleY: Math.round(esc * 1000) / 1000 });
+      else chapterInd.style.transform = `translate3d(0,${y.toFixed(2)}px,0) scaleY(${esc.toFixed(3)})`;
     }
+  };
+  const onScroll = () => {
+    if (motion.gsap) return;
+    actualizarCabecera();
+    actualizarCapitulos();
+  };
+  const refrescar = () => {
+    medirScroll(); onScroll();
+    if (motion.gsap && window.ScrollTrigger) window.ScrollTrigger.refresh();
   };
   addEventListener('scroll', () => {
     if (raf) return;
     raf = requestAnimationFrame(() => { onScroll(); raf = null; });
   }, { passive: true });
+  addEventListener('resize', refrescar, { passive: true });
+  addEventListener('load', refrescar);
+  medirScroll();
   onScroll();
+  setTimeout(refrescar, 600);
 
   /* ---------- light section -> dark chapter labels ---------- */
   const lightSec = $('.measure');
@@ -198,6 +310,101 @@
       es.forEach((e) => document.body.classList.toggle('on-light', e.isIntersecting));
     }, { rootMargin: '-45% 0px -45% 0px' });
     lio.observe(lightSec);
+  }
+
+  /* ---------- Capa 2: Lenis + GSAP ScrollTrigger, solo en esta landing ---------- */
+  const gsapLib = window.gsap;
+  const stLib = window.ScrollTrigger;
+  const lenisCtor = window.Lenis && (window.Lenis.default || window.Lenis);
+  if (!reduce && gsapLib && stLib && lenisCtor) {
+    try {
+      gsapLib.registerPlugin(stLib);
+      rootEl.classList.add('has-gsap');
+      const lenis = new lenisCtor({ autoRaf: false, duration: 1.05, smoothWheel: true, syncTouch: false });
+      lenis.on('scroll', stLib.update);
+      gsapLib.ticker.add((time) => lenis.raf(time * 1000));
+      gsapLib.ticker.lagSmoothing(0);
+      motion.gsap = true;
+
+      /* Indicador lateral 01–05, barra superior y capítulos atados al scroll */
+      stLib.create({
+        trigger: document.body,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: () => { actualizarCabecera(); actualizarCapitulos(); },
+        onRefresh: () => { medirScroll(); actualizarCabecera(); actualizarCapitulos(); }
+      });
+      medirScroll();
+      actualizarCabecera();
+      actualizarCapitulos();
+
+      /* Barra del intervalo de Wilson: crece con scaleX atada al scroll */
+      const gauge = $('.gauge');
+      if (gauge) {
+        const band = $('.gauge__band', gauge);
+        const eq = $('.gauge__eq', gauge);
+        const pt = $('.gauge__pt', gauge);
+        if (band) {
+          gsapLib.set(band, { scaleX: 0, transformOrigin: 'left center' });
+          gsapLib.to(band, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: gauge, start: 'top 88%', end: 'top 48%', scrub: 0.4 } });
+        }
+        if (eq) gsapLib.fromTo(eq, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: gauge, start: 'top 78%', end: 'top 56%', scrub: 0.4 } });
+        if (pt) gsapLib.fromTo(pt, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, ease: 'power2.out', scrollTrigger: { trigger: gauge, start: 'top 74%', end: 'top 54%', scrub: 0.4 } });
+      }
+
+      /* 04 · Producto: pill y paneles los mueve GSAP al cambiar de pestaña */
+      const tabsHost = $('[data-tabs]');
+      const pill = tabsHost ? $('.prod-switch__pill', tabsHost) : null;
+      const states = $$('.prod-state');
+      if (pill) gsapLib.set(pill, { xPercent: 0 });
+      motion.tab = (i) => {
+        if (pill) gsapLib.to(pill, { xPercent: i * 100, duration: 0.34, ease: 'power3.out', overwrite: 'auto' });
+        states.forEach((s, j) => {
+          if (j === i) gsapLib.fromTo(s, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out', overwrite: 'auto' });
+          else gsapLib.to(s, { opacity: 0, y: 8, duration: 0.16, ease: 'power2.in', overwrite: 'auto' });
+        });
+      };
+
+      /* Anclas con el desplazamiento suave de Lenis y el margen de la barra fija */
+      document.addEventListener('click', (e) => {
+        const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!link) return;
+        const href = link.getAttribute('href');
+        if (!href || href.length < 2) return;
+        const dest = document.getElementById(href.slice(1));
+        if (!dest) return;
+        e.preventDefault();
+        const margen = parseFloat(getComputedStyle(dest).scrollMarginTop) || 0;
+        lenis.scrollTo(dest, { offset: -margen, duration: 1.05, easing: (t) => 1 - Math.pow(1 - t, 4) });
+        if (href === '#principal' && mainEl) mainEl.focus({ preventScroll: true });
+        if (history.pushState) history.pushState(null, '', href);
+        else location.hash = href;
+      });
+    } catch (_) {
+      motion.gsap = false;
+      motion.tab = null;
+      rootEl.classList.remove('has-gsap');
+    }
+  }
+
+  /* ---------- Capa 1: halo radial que sigue al puntero en superficies .spot ---------- */
+  if (fine && !reduce) {
+    $$('.spot, [data-spot]').forEach((el) => {
+      let id = 0, mx = 0, my = 0;
+      const pinta = () => {
+        el.style.setProperty('--mx', mx.toFixed(1) + 'px');
+        el.style.setProperty('--my', my.toFixed(1) + 'px');
+        id = 0;
+      };
+      const mover = (e) => {
+        const r = el.getBoundingClientRect();
+        mx = e.clientX - r.left; my = e.clientY - r.top;
+        if (!id) id = requestAnimationFrame(pinta);
+      };
+      el.addEventListener('pointerenter', (e) => { el.classList.add('is-hot'); mover(e); });
+      el.addEventListener('pointermove', mover, { passive: true });
+      el.addEventListener('pointerleave', () => { el.classList.remove('is-hot'); });
+    });
   }
 
   /* ---------- magnetic buttons ---------- */
