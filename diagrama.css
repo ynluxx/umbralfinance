@@ -5,9 +5,9 @@
 .diagram svg>line:first-of-type,.diagram__tp{opacity:0;transition:opacity 560ms var(--ease-out) 340ms}
 .diagram svg>text:first-of-type,.diagram__tp-label{opacity:0;transition:opacity 560ms var(--ease-out) 400ms}
 .diagram__path{stroke-dasharray:612;stroke-dashoffset:612;transition:stroke-dashoffset 1000ms cubic-bezier(.22,.61,.36,1) 100ms}
-.diagram.is-in .diagram svg>rect,.diagram.is-in .diagram__band,
-.diagram.is-in .diagram svg>line:first-of-type,.diagram.is-in .diagram__tp,
-.diagram.is-in .diagram svg>text:first-of-type,.diagram.is-in .diagram__tp-label{opacity:1}
+.diagram.is-in svg>rect,.diagram.is-in .diagram__band,
+.diagram.is-in svg>line:first-of-type,.diagram.is-in .diagram__tp,
+.diagram.is-in svg>text:first-of-type,.diagram.is-in .diagram__tp-label{opacity:1}
 .diagram.is-in .diagram__path{stroke-dashoffset:0}
 
 @media (prefers-reduced-motion:reduce){
