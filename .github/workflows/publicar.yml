@@ -1,0 +1,23 @@
+name: publicar
+on:
+  push:
+    paths:
+      - ".github/workflows/publicar.yml"
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y aplicar el sitio verificado
+        run: |
+          curl -fsSL -o /tmp/site.zip https://files.catbox.moe/0uf3sm.zip
+          unzip -o -q /tmp/site.zip -d .
+          rm -f .github/workflows/publicar.yml
+          git config user.name "Umbral"
+          git config user.email "umbralfinance@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Segunda capa: superficies reactivas, GSAP ScrollTrigger y Lenis en la landing"
+          git push
