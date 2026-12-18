@@ -1,0 +1,163 @@
+  .hero .ticket{opacity:1;transition:none}
+  .gauge__band{transform:none;transition:none}
+  .gauge__pt{opacity:1;transform:none;transition:none}
+  .gauge__eq{opacity:1;transition:none}
+  .intro,.intro__logo,.intro__word,.intro__rule{animation:none}
+  .intro__trace{animation:none;stroke-dashoffset:0}
+  .trace,.trace.is-on{display:none!important}
+  .grain{display:none}
+  html.intro-on .intro{display:none}
+}
+
+/* chapters over light sections */
+body.on-light .chapters li{color:rgba(22,21,19,.74)}
+body.on-light .chapters__ind{background:#9a550f}
+@media (prefers-reduced-motion:reduce){
+  .chapters__ind,.chapters li{transition:none}
+  .measure .measure__head[data-reveal]{transform:none;transition:none}
+  .funnel__bar{transform:scaleX(var(--w));transition:none}
+  .tech__wrap,.tech__icon{transition:none}
+  .prod-switch__pill,.prod-switch__btn,.prod-state{transition:none}
+  .prod-state{transform:none}
+  .hero [data-reveal],.hero .line>span{opacity:1;transform:none;transition:none}
+}
+@media print{
+  .tech__wrap{grid-template-rows:1fr!important}
+  .tech__inner{overflow:visible!important}
+  .tech__icon,.prod-switch{display:none!important}
+  .prod-state{position:static;visibility:visible!important;opacity:1!important;transform:none!important}
+  .funnel__bar{transform:scaleX(var(--w))!important}
+  .chapters__rail,.chapters__ind{display:none!important}
+}
+body.on-light .chapters li.is-on{color:#9a550f}
+@media (max-width:900px){
+  section{scroll-margin-top:88px}
+  .nav__cta{font-size:12px;padding:8px 14px}
+  .nav{padding:14px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}
+  .grain{display:none}
+}
+
+/* hero en dos columnas: el titular no pisa la tarjeta */
+@media (min-width:901px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(40vw,520px));align-items:center;gap:clamp(24px,3.4vw,60px);padding-left:var(--pad);padding-right:var(--pad)}
+  .hero__inner{grid-column:1;grid-row:1;max-width:none;padding:0}
+  .ticket{grid-column:2;grid-row:1;position:relative;top:auto;right:auto;width:auto;transform:translate3d(var(--px),calc(var(--py) + var(--sy)),0) rotate(calc(-1.1deg + var(--sr)));justify-self:stretch}
+  .hero__title{font-size:clamp(3.2rem,7.2vw,7rem)}
+  .hero__strip dt{font-size:10px;letter-spacing:.1em}
+  .ticket__chart{height:clamp(190px,26vh,290px)}
+}
+/* deja libre la columna de capítulos */
+@media (min-width:1360px){.hero{padding-left:calc(var(--pad) + 88px)}}
+
+/* ======================================================== FASE 14 · estética y movimiento
+   Cifras tabulares, superficies limpias y menos blur en áreas grandes. */
+.reading__levels b,.reading__sym,.abstain__sym,.ticket__sym,.ticket__meta,
+.hero__strip dd,.figure__value,.stat__v,.gauge__axis,.gauge__legend b,.apoyo__value{font-variant-numeric:tabular-nums}
+.brand__mark{border-radius:6px}
+.nav.is-stuck{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+.menu{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+.panel{-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
+.glass{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* Fase 7 · en móvil el aviso obligatorio de lectura y las notas de 11,5 px
+   suben a 14 px o más sin perder contraste sobre el fondo oscuro. */
+@media (max-width:700px){
+  .eyebrow,.ticket__foot,.diagram__note,.foot__legal,.gauge__note{font-size:14px;line-height:1.5}
+  .eyebrow{letter-spacing:.14em}
+  .ticket__foot{color:var(--cream)}
+  .diagram__note{fill:#f5f2eb;fill-opacity:.95;font-size:14px}
+  .foot__legal{font-size:14px;color:rgba(245,242,235,.84)}
+  .hero__sub,.card p,.steps p,.ticks li,.term dd,.explain__item p,.apoyo__note,.reading__why,.abstain__why,.row p{font-size:16px}
+  .coverage__lead,.hace-no li,.cifra__note,.cifras__note{font-size:16px}
+  .cifra__src{font-size:13.5px}
+}
+
+/* Impresión: papel claro, sin piezas fijas ni animaciones, nada cortado. */
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff;color:#111}
+  .grain,.telemetry,.nav,.menu,.chapters,.intro,.skip,.foot__top,.hero__actions,.enter__actions,.social,.copy__status,.ticket,.panel__glow{display:none!important}
+  [data-reveal],.line>span{opacity:1!important;transform:none!important;transition:none!important}
+  section{padding:24px 0;break-inside:avoid}
+  .wrap{max-width:none;padding:0}
+  .measure,.decide,.product,.enter,.who,.scope,.foot{background:#fff!important;color:#111!important}
+  .measure .sec-title,.measure .sec-lead,.measure .figure__note,.measure .honesty p,.measure .stat__v,.measure .stat__d,.measure .explain__item h3,.measure .explain__item p,.measure .apoyo__value,.measure .apoyo__value span,.measure .apoyo__note,.measure .gauge__note,.measure .gauge__sub,.measure .gauge__axis,.measure .gauge__legend,.measure .gauge__legend b,.measure .figure__value--sm,.measure .figure__hint,.measure .honesty__fine,.measure .apoyo__label,.measure .stat__k,.measure .eyebrow,.measure .gauge__title{color:#111!important}
+  .figure,.figure--big,.gauge,.apoyo,.card,.diagram,.panel,.abstain,.ticket{background:#fff!important;border-color:#999!important;box-shadow:none!important;color:#111!important}
+  .figure__value,.figure--big .figure__value{color:#111!important}
+  .card p,.steps p,.term dd,.ticks li,.row p,.reading__why,.abstain__why,.hero__sub,.sec-lead,.foot__legal,.foot__meta,.foot__meta a,.enter__mail,.enter__wa,.enter__social-note,.product__fine,.panel__bar,.reading__tf,.reading__levels span,.tag,.pill,.pill--off,.abstain__why span,.reading__why span,.ticket__meta,.ticket__v,.ticket__k,.foot__brand,.foot__top{color:#111!important}
+  .eyebrow,.term dt,.steps__n,.row h3,.card__num,.figure__label,.gauge__title,.apoyo__label,.stat__k{color:#111!important}
+  .diagram svg text{fill:#111!important}
+  .diagram svg line,.diagram svg path{stroke:#111!important}
+  .diagram svg rect{fill:#eee!important}
+  .hero::after,.enter{background:none!important}
+  .hero__strip dt,.strip__more,.hero__strip dd,.hero__strip b,.hero__title,.line--accent>span,.enter__title,.enter__sub,.sec-title,.sec-lead,.eyebrow,.card h3,.card p,.steps h3,.steps p,.term dt,.term dd,.ticks li,.row h3,.row p,.reading__sym,.reading__levels b,.reading__why,.abstain__sym,.abstain__why,.panel__bar i,.tag,.pill,.pill--off,.product__fine,.ticket__sym,.ticket__meta,.ticket__v,.ticket__k,.foot__brand,.foot__legal,.foot__meta,.foot__meta a,.foot__top,.enter__mail,.enter__wa,.enter__social-note,.social,.btn,.btn__text,.copy__status,.gauge__legend b,.gauge__legend span,.gauge__axis span,.gauge__sub,.gauge__note,.gauge__title,.figure__label,.figure__note,.figure__hint,.figure__value,.figure__value--sm,.stat__k,.stat__v,.stat__d,.honesty p,.honesty__fine,.explain__item h3,.explain__item p,.apoyo__label,.apoyo__value,.apoyo__value span,.apoyo__note,.card__num,.steps__n{color:#111!important}
+  .btn,.social{border:1px solid #111!important;background:#fff!important}
+  .card,.diagram,.figure,.gauge,.apoyo,.panel,.abstain,.ticket,.reading__levels,.reading__foot,.panel__bar{border-color:#999!important}
+  .reading__levels,.reading__foot,.panel__bar,.ticket__bar,.ticket__foot,.steps li,.row,.term,.terms-wrap,.enter__social,.foot{border-color:#bbb!important}
+  .gauge__track{background:#ddd!important}
+  .gauge__band{background:#ddd!important}
+  .gauge__eq{background:#111!important}
+  .gauge__pt{background:#111!important;border-color:#fff!important;box-shadow:none!important}
+  .k--pt{background:#111!important;border-color:#fff!important}
+  .k--eq{background:#111!important}
+  .k--ci{background:#ddd!important;border-color:#111!important}
+  .ticks li::before{border-color:#111!important}
+  .honesty{border-left-color:#111!important}
+  .copy__status{min-height:0}
+  a{text-decoration:underline}
+  .card,.steps li,.figure,.gauge,.apoyo,.row,.term,.cifra{break-inside:avoid}
+  .coverage,.hace-no,.cifra{background:#fff!important;border-color:#999!important;color:#111!important;box-shadow:none!important}
+  .coverage__lead,.coverage__lead strong,.hace-no__title,.hace-no__col h4,.hace-no__col li,.cifra__label,.cifra__value,.cifra__note,.cifra__src,.cifras__note,.cifras__note strong{color:#111!important}
+  .trace{display:none!important}
+}
+
+/* Más contraste si el sistema lo pide. */
+@media (prefers-contrast:more){
+  :root{--cream-dim:rgba(245,242,235,.94)}
+  .measure .sec-lead,.measure .figure__note,.measure .honesty p,.measure .honesty__fine,.measure .stat__d,.measure .explain__item p,.measure .apoyo__note,.measure .apoyo__value span,.measure .figure__hint,.measure .gauge__note,.measure .gauge__sub,.measure .gauge__axis,.measure .gauge__legend{color:rgba(22,21,19,.94)}
+  .card p,.steps p,.term dd,.ticks li,.row p,.reading__why,.abstain__why,.product__fine,.foot__legal,.foot__meta,.foot__meta a,.enter__mail,.enter__wa,.enter__social-note,.panel__bar,.reading__tf,.reading__levels span,.tag,.ticket__v,.ticket__meta,.row--no h3{color:rgba(245,242,235,.94)}
+  .card,.diagram,.figure,.gauge,.apoyo,.panel,.abstain,.ticket{border-color:rgba(245,242,235,.4)}
+  .measure .figure,.measure .gauge,.measure .apoyo{border-color:rgba(22,21,19,.4)}
+}
+
+/* Sin transparencia si el sistema lo pide: fuera el desenfoque de fondo. */
+@media (prefers-reduced-transparency:reduce){
+  .nav.is-stuck{background:rgba(22,21,19,.98);-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.on-light .nav.is-stuck{background:rgba(245,242,235,.98)}
+  .menu{background:rgba(22,21,19,.99);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .panel{background:rgba(31,29,25,.98);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .glass{background:rgba(255,255,255,.85);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* ======================================================== SEGUNDA CAPA
+   Superficies que responden al puntero (solo hover real), Lenis y GSAP. */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* Capa 1 · halo radial tipo Raycast: borde y luz suave siguen al puntero.
+   Solo existe con ratón o trackpad real; en táctil no se engancha ni se pinta. */
+@media (hover:hover) and (pointer:fine){
+  :is(.spot,[data-spot]){position:relative;isolation:isolate}
+  :is(.spot,[data-spot])::before{content:"";position:absolute;inset:-1px;z-index:2;border-radius:inherit;padding:1px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(244,146,28,.85),rgba(245,242,235,.22) 44%,transparent 74%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;transition:opacity 220ms var(--ease-out-quint);pointer-events:none}
+  :is(.spot,[data-spot])::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(244,146,28,.11),transparent 68%);opacity:0;transition:opacity 220ms var(--ease-out-quint);pointer-events:none}
+  :is(.spot,[data-spot]).is-hot::before{opacity:1}
+  :is(.spot,[data-spot]).is-hot::after{opacity:1}
+  .measure :is(.spot,[data-spot])::before{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(154,85,15,.7),rgba(22,21,19,.18) 44%,transparent 74%)}
+  .measure :is(.spot,[data-spot])::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(244,146,28,.16),transparent 68%)}
+}
+
+/* Capa 2 · cuando GSAP mueve la horquilla y las pestañas, el CSS no compite */
+html.has-gsap .gauge__band,html.has-gsap .gauge__eq,html.has-gsap .gauge__pt{transition:none}
+html.has-gsap .prod-switch__pill,html.has-gsap .prod-state{transition:none}
+
+@media (prefers-reduced-motion:reduce){
+  :is(.spot,[data-spot])::before,:is(.spot,[data-spot])::after{transition:none}
+}
+@media print{
+  :is(.spot,[data-spot])::before,:is(.spot,[data-spot])::after{display:none!important}
+  .gauge__band{transform:scaleX(1)!important}
+  .gauge__eq,.gauge__pt{opacity:1!important}
+  .gauge__pt{transform:scale(1)!important}
+}
