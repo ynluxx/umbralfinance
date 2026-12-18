@@ -1,23 +1,29 @@
 /* diagrama de la lectura: el trazo blanco se dibuja una vez al entrar;
    la franja ámbar, la línea del TP y su rótulo salen apenas detrás.
-   Solo anima stroke-dashoffset, opacity y transform. Sin cambios de layout. */
-.diagram__band,.diagram__tp,.diagram__tp-label{opacity:0;transition:opacity 560ms var(--ease-out) 280ms}
-.diagram__tp{transition-delay:340ms}
-.diagram__tp-label{transition-delay:400ms}
-.diagram__path{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1000ms cubic-bezier(.22,.61,.36,1) 100ms}
-.diagram__dot{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity 200ms var(--ease-out) 900ms,transform 240ms var(--ease-out) 900ms}
-.diagram.is-in .diagram__band,.diagram.is-in .diagram__tp,.diagram.is-in .diagram__tp-label{opacity:1}
+   Solo anima stroke-dashoffset y opacity. Sin cambios de layout. */
+.diagram svg>rect,.diagram__band{opacity:0;transition:opacity 560ms var(--ease-out) 280ms}
+.diagram svg>line:first-of-type,.diagram__tp{opacity:0;transition:opacity 560ms var(--ease-out) 340ms}
+.diagram svg>text:first-of-type,.diagram__tp-label{opacity:0;transition:opacity 560ms var(--ease-out) 400ms}
+.diagram__path{stroke-dasharray:612;stroke-dashoffset:612;transition:stroke-dashoffset 1000ms cubic-bezier(.22,.61,.36,1) 100ms}
+.diagram.is-in .diagram svg>rect,.diagram.is-in .diagram__band,
+.diagram.is-in .diagram svg>line:first-of-type,.diagram.is-in .diagram__tp,
+.diagram.is-in .diagram svg>text:first-of-type,.diagram.is-in .diagram__tp-label{opacity:1}
 .diagram.is-in .diagram__path{stroke-dashoffset:0}
-.diagram.is-in .diagram__dot{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
-  .diagram__path,.diagram__band,.diagram__tp,.diagram__tp-label,.diagram__dot{transition:none}
+  .diagram svg>rect,.diagram__band,
+  .diagram svg>line:first-of-type,.diagram__tp,
+  .diagram svg>text:first-of-type,.diagram__tp-label,
+  .diagram__path{transition:none}
   .diagram__path{stroke-dashoffset:0}
-  .diagram__band,.diagram__tp,.diagram__tp-label,.diagram__dot{opacity:1;transform:none}
+  .diagram svg>rect,.diagram__band,
+  .diagram svg>line:first-of-type,.diagram__tp,
+  .diagram svg>text:first-of-type,.diagram__tp-label{opacity:1}
 }
 
 @media print{
   .diagram__path{stroke-dashoffset:0!important}
-  .diagram__band,.diagram__tp,.diagram__tp-label,.diagram__dot{opacity:1!important;transform:none!important}
-  .diagram svg circle{fill:#111!important}
+  .diagram svg>rect,.diagram__band,
+  .diagram svg>line:first-of-type,.diagram__tp,
+  .diagram svg>text:first-of-type,.diagram__tp-label{opacity:1!important}
 }
