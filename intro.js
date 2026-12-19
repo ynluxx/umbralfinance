@@ -53,9 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
     track.className = 'cine-marquee__track';
     const items = [
       ['TP y SL visibles', 1],
-      ['80 instrumentos: 34 cripto · 24 forex · 10 índices · 12 materias primas', 0],
+      ['80 instrumentos activos: 34 cripto · 24 forex · 10 índices · 12 materias primas', 0],
       ['Acierto medido 65,42 %', 1],
-      ['838 de 1.281 lecturas resueltas · IC 95 % 62,77 – 67,97 %', 0],
+      ['838 de 1.281 lecturas resueltas · IC 95 % Wilson 62,77 – 67,97 %', 0],
+      ['Muestra histórica: 91 instrumentos · 87.301 abstenciones aparte', 0],
       ['Abstenciones con motivo', 1],
       ['Ventana fija de 60 velas · histórico desde 2018', 0],
       ['Cobertura ampliable', 1],

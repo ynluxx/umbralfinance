@@ -1,0 +1,21 @@
+/* ---------- Preguntas frecuentes (19-12-2026) ---------- */
+.faq{background:linear-gradient(180deg,#141311,#12110e)}
+.faq .sec-head{border-top-color:rgba(245,242,235,.13)}
+.faq__list{display:flex;flex-direction:column;gap:12px;max-width:920px}
+.faq__item{border:1px solid rgba(245,242,235,.14);border-radius:16px;background:linear-gradient(150deg,rgba(245,242,235,.055),rgba(245,242,235,.02));transition:border-color 180ms var(--ease)}
+.faq__item[open]{border-color:rgba(244,146,28,.42)}
+.faq__item summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 18px;cursor:pointer;list-style:none;font-size:clamp(16px,1.25vw,18px);font-weight:600;line-height:1.35;color:var(--cream)}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary::after{content:"+";flex:0 0 auto;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(245,242,235,.24);border-radius:50%;font-size:18px;font-weight:400;line-height:1;color:var(--accent);transition:transform 180ms var(--ease)}
+.faq__item[open] summary::after{transform:rotate(45deg)}
+.faq__a{padding:0 18px 18px;max-width:74ch}
+.faq__a p{font-size:16px;line-height:1.65;color:rgba(245,242,235,.8)}
+@media (hover:hover) and (pointer:fine){.faq__item summary:hover{color:#fff}}
+@media (prefers-reduced-motion:reduce){.faq__item,.faq__item summary::after{transition:none}}
+@media (prefers-contrast:more){.faq__a p{color:rgba(245,242,235,.94)}.faq__item{border-color:rgba(245,242,235,.4)}}
+@media print{.faq{background:#fff!important}.faq__item{border-color:#999!important;background:#fff!important;break-inside:avoid}.faq__item summary,.faq__a p{color:#111!important}.faq__item summary::after{color:#111!important;border-color:#111!important}}
+@media (forced-colors:active){.faq__item{border-color:CanvasText}.faq__item summary,.faq__a p{color:CanvasText}}
+
+/* Objetivo táctil de 44 px en el registro de cambios. */
+.measure__changes{padding:2px 16px}
+.measure__changes summary{display:flex;align-items:center;min-height:44px}
