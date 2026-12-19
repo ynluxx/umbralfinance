@@ -1,0 +1,43 @@
+name: Aplicar cambio de index.html
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+      - name: Restaurar desde d23240e y aplicar el cambio
+        run: |
+          set -e
+          if grep -q "gc.zgo.at/count.js" index.html; then echo "ya aplicado"; exit 0; fi
+          git show d23240e4fe320d516522ba23dccae84af1c2407a:index.html > index.html
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          viejo = "El sitio no tiene formularios, cookies ni anal\u00edtica, y no usa listas de terceros."
+          nuevo = "El sitio no tiene formularios ni cookies. Solo cuenta las visitas con un medidor sin cookies (GoatCounter) para un panel privado, y no usa listas de terceros."
+          assert s.count(viejo) == 2, s.count(viejo)
+          s = s.replace(viejo, nuevo)
+          cierre = '<script src="umbral.js"></script>\n</body>'
+          assert s.count(cierre) == 1, s.count(cierre)
+          s = s.replace(cierre, '<script src="umbral.js"></script>\n<script data-goatcounter="https://umbralfinance.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</body>')
+          p.write_text(s, encoding="utf-8")
+          m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+          json.loads(m.group(1))
+          print("ok", len(s.encode("utf-8")))
+          PY
+          git config user.name "ynluxx"
+          git config user.email "naranjobrehinnne@gmail.com"
+          git add index.html
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Sitio: contador de visitas GoatCounter (sin cookies) y ajuste de la frase de privacidad"
+          git push origin main
