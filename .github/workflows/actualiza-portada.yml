@@ -1,0 +1,22 @@
+name: Actualiza portada
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reconstruye index.html
+        run: cat update_parts/payload.* | base64 -d | xz -d > index.html
+      - name: Confirma y publica
+        run: |
+          git config user.name "Umbral Finance"
+          git config user.email "contacto@umbralfinance.com"
+          git add index.html
+          git rm -r update_parts .github/workflows/actualiza-portada.yml
+          git commit -m "Aclara portada, añade FAQ y CTA de WhatsApp con límites verificados"
+          git push origin HEAD:main
