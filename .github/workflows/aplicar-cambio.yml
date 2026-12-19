@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 2
+          fetch-depth: 4
       - name: Restaurar desde d23240e y aplicar el cambio
         run: |
           set -e
