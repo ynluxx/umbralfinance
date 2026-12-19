@@ -10,10 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Aplicar parche y publicar
+      - name: Aplicar cambio y publicar
         run: |
-          echo 'H4sICMf5JWsCA2luZGV4LXByZWNpc2lvbi5wYXRjaADlWM1u20YQvvspBgIM2LAo68+ybCuEiyA3owiK9GysyJW8xpLL7i4FO6e+Q5+gxx5y8qFAj9Wb9En6zZKSSFeOe0hQoAmCiKJ2d775Zuab2aRqsaAoWipP4lTlqXzo3flM07zx5SA8kjibTqZnk15vfCH7sj+kQb8/GY8Poihq7T04OTlp77++pmg46XfP6aT6uL4+oAOq/sxStaJEC+fedBZqWVrpOpQKLyLnxXIpbbxZuW8tVR9RNFfLepuVKyl0fBDRbl/R3nV7q8Vc6k78QThBqSSRKGm9ITN30q5EKujP3ymTqUrU+ikns8CD0Pxy2icsUdLNTov44OSr2LgYkMqdt2Umc28qS/Q5SyuhS9mJZ64QeUVCYsrcv+lMznrjYc1LKhOVCY1tmzeuXCzUw5sOHXbiyVl3PKTD2SmfEb9uMjceFj+YRMChe+nVypDIvXT0UynJeVOQzGnQG04HpGXiSyscIbal1B5PR9PRdMOIO+7SCp6KPPA06eMbjPXaIGanCH5c5dJ01B2cIZn4cxKyiVo5Es9SH99srCYmrxkHlfhhlqYxgF0MZg586Bg2B73z0YhkprzCqisagwsrCxm+ApSmTLnMkMqKUjsDH5WvzquOwLlpXCPch+WHreMgZeNgE8x0A6bJCz0CyIgWeG8AamFshvgCzC5Y/8r696bB/F4A/dq6ykFWokvHJCCQKewtSmlF4OAzZqM9Zr+bOy/zRJlc7kxNz3uj/sbZgOKvn38JFcWx1yIQLbb5cKecXz9ZlYgryg05k++y6ZHfYJ1lUgIvqcxNpnKRGrsP5MkrIBvWXgT8HBYN+8NRhH8mdNRy5/gLAG4mf1PRduWYSeFCPYaToqoqb/bxR6sqiP1J1B8w4BFBbQbDCH8Zfo9+BKSsEF4GjHJX14/bem7EB49JyVZQX6iMkKR8hiBRU8qqBlLLvFq+jXN1DssE4ACkVh+ZgEAOV+D6aUPZFbR2Y0UUwgJa4BBvXVlIWyBqXN44z1Eo6S3ZvbY+fw3GgMXK9R+A8Eyw/3dUzi16i7cmX8ZvjbUQRUqVsCq0sMF0Q8glcrhaRefnW+yhslDb6JxNkuhotLVw3KN3lXcLgw5Zn50iEgp4QyEF8aMKeC0UpcRprYDlqqlTrQYCaDAGMHFz9JBeKO3+kRrJnciXmEOaFejKLBP2EVK+VOwlzXnQYCyJyOaK2/RmSWNX+WwQ0SqeeZVJbsCSH9CNwRwzOLjoxIOLDZezU/41pvfGcqcJoYFrhTVpmXjTbTDQ5R9AFPc4zSmGr3r9CfGXtFJOzbXk7iHhVYBrquA3tIfzrtAS1B+1Q9/snZd1N9+1kkeMgByb7ZsrqtSyHfsq3RDjGz5QLWzdUtv5GlgUyB6EDSy1xPpbZK3Ri/4TBi3GRcfCc/lCse3XPrjHctZWCca6kwnWHJVXBV1L0dHrenFce9XoiVxcuwZZ1TKXN8+Io+EZ3zdGw8ln7ht3bMs/Prs4NKberezdQJV4fjZBLKxpSF2tNtBnv/6VBt3RkIoyUFEgLuxRVjFQZnOLBrKUJlv/5sEhn0kSs6RWc6vCN1dyshbgjJdJb9efkKlB4B1Nxl2kziEdWfGRO8JSm7nQSIv3EnoEC/IBzQYdZC7uTTC5y++jybALkg+Pq7EuYEtlvRCHN4FchmtJGo5EKt+zN6GUgA4TImZTlbIzMtRTqhbSspuCPF8HeBPjeaQNeTnb2GRQ6LP3Ystfj1MNJwRumWOrTXA4EwwIZKMZBiXfM/7UAby9XagcbfwtlwYIBEhVCH354v2jS805u7u71e29iXQbPFY0ogHT5Lx7AUK7r8f1xbi907uCCpvCkIGmLhA8vk3VHRrzOLc+EfhJlQ07QWYWNgEXaq0aEsADoFSpiChYaAPdCdykOXZBzF4cjL4Ul88E4VthtH1N3Ss38qHQQuXP/3vjb0hxyAGEEQAA==' | base64 -d | gunzip > /tmp/index.patch
-          git apply /tmp/index.patch
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('index.html'); s=p.read_text(encoding='utf-8')
+          reps=[
+           ('medición oficial · 80 series', 'medición oficial · 91 instrumentos'),
+           ('<dt>Abstenciones</dt><dd>87.301<small>velas–serie de la misma ventana histórica; no son lecturas y no entran en el denominador</small></dd>', '<dt>Abstenciones históricas</dt><dd>87.301<small>ventana histórica 2023-2026 (velas–serie); no son lecturas y no entran en el denominador</small></dd>'),
+           ('<p class="measure__denom-note">La ventana histórica va del 06-01-2023 al 12-12-2026. Un empate', '<p class="measure__denom-note">La ventana histórica va del 06-01-2023 al 12-12-2026 y reúne 91 instrumentos. Un empate'),
+           ('no se superpone con las 1.291 lecturas.</p>', 'no se superpone con las 1.291 lecturas.<br><strong>Corrida diaria · 18-12-2026:</strong> 77 abstenciones de 80 instrumentos (3 lecturas). Es una foto diaria distinta; no forma parte de la muestra histórica ni del 65,42 %.</p>'),
+           ('87.301 abstenciones aparte). Las cifras del analizador no cambiaron.</li>', '87.301 abstenciones históricas aparte). Las cifras del analizador no cambiaron.</li>\n          <li><time datetime="2026-12-19">19-12-2026</time> Precisión: la muestra histórica reúne 91 instrumentos y la corrida diaria del 18-12-2026 se informa aparte (77 abstenciones de 80 instrumentos).</li>'),
+           ('838 aciertos, 80 series, ventana de 60 velas', '838 aciertos, 91 instrumentos, ventana de 60 velas'),
+          ]
+          for old,new in reps:
+              assert s.count(old)==1, old[:60]
+              s=s.replace(old,new)
+          p.write_text(s,encoding='utf-8')
+          PY
           git rm .github/workflows/aplicar-precision-2026-12-19.yml
           git add index.html
           git config user.name 'github-actions[bot]'
