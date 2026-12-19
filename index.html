@@ -6,7 +6,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="Umbral Finance">
 <title>Umbral Finance — analizador técnico con TP, SL y acierto medido</title>
-<meta name="description" content="Analizador técnico con lecturas que muestran TP y SL en ATR, o se abstienen con su motivo. Acierto medido en público: 65,42 % en 80 instrumentos. Cobertura ampliable.">
+<meta name="description" content="Analizador técnico de mercado con lecturas TP/SL y motivo visible. Acierto observado: 65,42 % en 1.281 lecturas; IC 95 %: 62,77–67,97 %. El intervalo cruza el equilibrio de 64,10 % y no demuestra ventaja.">
 <meta name="theme-color" content="#161513">
 <link rel="canonical" href="https://umbralfinance.com/">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://umbralfinance.com/">
 <meta property="og:title" content="Umbral Finance — analizador técnico con TP, SL y acierto medido">
-<meta property="og:description" content="Analizador técnico con lecturas que muestran TP y SL en ATR, o se abstienen con su motivo. Acierto medido en público: 65,42 % en 80 instrumentos. Cobertura ampliable.">
+<meta property="og:description" content="Analizador técnico de mercado con lecturas TP/SL y motivo visible. Acierto observado: 65,42 % en 1.281 lecturas; IC 95 %: 62,77–67,97 %. El intervalo cruza el equilibrio de 64,10 % y no demuestra ventaja.">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="dark">
 <meta property="og:image" content="https://umbralfinance.com/og-image.png">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Portada de Umbral: el titular y la tarjeta con una lectura en velas de EURUSDT.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Umbral Finance — analizador técnico con TP, SL y acierto medido">
-<meta name="twitter:description" content="Analizador técnico con lecturas que muestran TP y SL en ATR, o se abstienen con su motivo. Acierto medido en público: 65,42 % en 80 instrumentos. Cobertura ampliable.">
+<meta name="twitter:description" content="Analizador técnico de mercado con lecturas TP/SL y motivo visible. Acierto observado: 65,42 % en 1.281 lecturas; IC 95 %: 62,77–67,97 %. El intervalo cruza el equilibrio de 64,10 % y no demuestra ventaja.">
 <meta name="twitter:image" content="https://umbralfinance.com/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
@@ -121,21 +121,23 @@
     <div class="hero__inner">
       <p class="eyebrow" data-reveal>Analizador técnico · 80 instrumentos</p>
       <h1 class="hero__title">
-        <span class="line"><span>Umbral no</span></span>
-        <span class="line"><span>adivina.</span></span>
-        <span class="line line--accent"><span>Mide.</span></span>
+        <span class="line"><span>Analizador</span></span>
+        <span class="line line--accent"><span>de mercado</span></span>
       </h1>
-      <p class="hero__sub" data-reveal>Lee la estructura, la volatilidad y el recorrido que queda. Publica lecturas con TP y SL visibles en múltiplos de ATR, con el motivo técnico al lado, y mide su acierto en público. Cuando no hay sitio para operar, se abstiene y explica por qué.</p>
-      <div class="hero__actions" data-reveal>
-        <a class="btn btn--primary magnetic" href="#como-se-mide"><span class="btn__text">Ver cómo se mide</span><svg class="btn__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a class="btn btn--ghost magnetic" href="#entrar"><span class="btn__text">Entrar a la lista</span></a>
+      <p class="hero__sub" data-reveal>Lecturas con TP y SL: explica el motivo técnico o se abstiene cuando no hay espacio.</p>
+      <div class="hero__proof" role="group" aria-label="Resumen de la medición oficial">
+        <dl class="hero__proof-grid">
+          <div><dt>Acierto observado</dt><dd>65,42 %</dd></div>
+          <div><dt>Muestra resuelta</dt><dd>1.281<small>lecturas · 838 aciertos</small></dd></div>
+          <div><dt>Intervalo de confianza 95 %</dt><dd>62,77–67,97 %</dd></div>
+          <div><dt>Equilibrio geométrico</dt><dd>64,10 %</dd></div>
+        </dl>
+        <p class="hero__proof-note">Muestra cerrada el <time datetime="2026-12-13">13-12-2026</time> · 1.291 lecturas: 1.281 resueltas y 10 no resueltas. El intervalo cruza el equilibrio: esta muestra no demuestra ventaja.</p>
       </div>
-      <dl class="hero__strip" data-reveal data-stagger>
-        <div><dt>Acierto puro</dt><dd><b data-count="65.42" data-decimals="2" data-suffix=" %">65,42 %</b></dd></div>
-        <div><dt>Aciertos</dt><dd><b><span data-count="838">838</span> de <span data-count="1281">1.281</span></b></dd></div>
-        <div><dt>Ventana fija</dt><dd><b><span data-count="60">60</span> velas</b></dd></div>
-        <div><dt>Instrumentos hoy</dt><dd><b data-count="80">80</b> <span class="strip__more">ampliable</span></dd></div>
-      </dl>
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--primary magnetic" href="#como-se-mide"><span class="btn__text">Ver método y cifras</span><svg class="btn__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn--ghost magnetic" href="#entrar"><span class="btn__text">Recibir aviso de apertura</span></a>
+      </div>
     </div>
   </section>
 
@@ -258,7 +260,7 @@
 
       <div class="figures" data-stagger>
         <div class="figure figure--big" data-reveal>
-          <p class="figure__label">Acierto puro · medición oficial · 80 series</p>
+          <p class="figure__label">Tasa de acierto observada · medición oficial · 80 series</p>
           <p class="figure__value"><span data-count="65.42" data-decimals="2" data-suffix=" %">65,42 %</span></p>
           <p class="figure__note">Toca objetivo antes que stop en 1.281 lecturas resueltas (838 aciertos), ventana de 60 velas.</p>
         </div>
@@ -273,6 +275,25 @@
           <p class="figure__hint">No es tasa de acierto ni meta: es el acierto mínimo que pide la geometría de esa misma muestra (razón global).</p>
         </div>
       </div>
+
+      <section class="measure__denom" aria-labelledby="denom-title">
+        <h3 id="denom-title">Denominador completo y exclusiones</h3>
+        <dl class="measure__denom-grid">
+          <div><dt>Fecha de corte</dt><dd><time datetime="2026-12-13">13-12-2026</time><small>última vela evaluada: <time datetime="2026-12-12">12-12-2026</time></small></dd></div>
+          <div><dt>Lecturas conservadas</dt><dd>1.291<small>de 1.733 emitidas; 442 repetidas del mismo impulso quitadas</small></dd></div>
+          <div><dt>Resueltas en 60 velas</dt><dd>1.281<small>838 aciertos y 443 fallos; forman el 65,42 %</small></dd></div>
+          <div><dt>No resueltas en 60 velas</dt><dd>10<small>inconclusas; quedan fuera del 65,42 %</small></dd></div>
+          <div><dt>Abstenciones</dt><dd>87.301<small>velas–serie de la misma ventana histórica; no son lecturas y no entran en el denominador</small></dd></div>
+        </dl>
+        <p class="measure__denom-note">La ventana histórica va del 06-01-2023 al 12-12-2026. Un empate entre objetivo y stop en la misma vela cuenta como fallo. Una abstención es una vela–serie en la que el analizador no emitió lectura; se cuenta aparte y no se superpone con las 1.291 lecturas.</p>
+      </section>
+
+      <details class="measure__changes">
+        <summary>Registro breve de cambios</summary>
+        <ul>
+          <li><time datetime="2026-12-19">19-12-2026</time> Portada con el producto, la muestra, el intervalo y el límite visibles; fecha de corte y denominador completo (1.291 lecturas conservadas: 1.281 resueltas y 10 no resueltas; 87.301 abstenciones aparte). Las cifras del analizador no cambiaron.</li>
+        </ul>
+      </details>
 
       <figure class="gauge" data-reveal data-spot>
         <figcaption class="gauge__cap">
