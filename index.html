@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="fuentes.css">
 <link rel="stylesheet" href="umbral.css">
+<link rel="stylesheet" href="logo-3d.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://umbralfinance.com/#org","name":"Umbral Finance","url":"https://umbralfinance.com/","description":"Analizador técnico que publica lecturas con TP y SL visibles en múltiplos de ATR, o se abstiene con su motivo. Acierto medido en público.","email":"contacto@umbralfinance.com","telephone":"+56940971660","logo":"https://umbralfinance.com/logo.png","sameAs":["https://www.instagram.com/umbralfinance","https://www.tiktok.com/@umbralfinance.com"],"contactPoint":{"@type":"ContactPoint","telephone":"+56940971660","contactType":"customer service","availableLanguage":"Spanish","areaServed":"CL"}},{"@type":"WebSite","@id":"https://umbralfinance.com/#site","name":"Umbral Finance","url":"https://umbralfinance.com/","inLanguage":"es","publisher":{"@id":"https://umbralfinance.com/#org"}},{"@type":"FAQPage","@id":"https://umbralfinance.com/#faq","url":"https://umbralfinance.com/#preguntas","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Qué es Umbral?","acceptedAnswer":{"@type":"Answer","text":"Es un analizador técnico de mercado. Para cada instrumento publica una lectura con objetivo (TP), stop (SL) y motivo técnico, o se abstiene con el motivo escrito cuando la geometría no da sitio. No ejecuta órdenes, no gestiona cuentas y no es asesoría financiera."}},{"@type":"Question","name":"¿La tasa de acierto sirve para saber si acertará mañana?","acceptedAnswer":{"@type":"Answer","text":"No. La cifra es una medición histórica cerrada el 13-12-2026 y no anticipa el futuro. La muestra principal reúne 1.281 lecturas resueltas de 91 instrumentos: 838 aciertos y 443 fallos (10 empates contados como fallo), más 10 lecturas no resueltas aparte. La regla de medición no cambia después."}},{"@type":"Question","name":"¿Qué significa que «no demuestra ventaja»?","acceptedAnswer":{"@type":"Answer","text":"La tasa observada es 65,42 % y el umbral geométrico de equilibrio de esa muestra es 64,10 %. El intervalo de confianza del 95 % (62,77–67,97 %, método de Wilson) cruza ese equilibrio: la diferencia todavía puede ser casualidad. Además, las lecturas comparten instrumentos y fechas, así que el intervalo supone independencia y puede quedar estrecho. Preferimos decirlo antes que ocultarlo."}},{"@type":"Question","name":"¿Por qué el sitio dice 80 instrumentos y la muestra 91?","acceptedAnswer":{"@type":"Answer","text":"Son dos cosas distintas. La última corrida diaria (18-12-2026) cubrió 80 instrumentos activos; la muestra histórica cerrada reúne 91. La corrida diaria es una foto diaria y no forma parte de la muestra ni del 65,42 %."}},{"@type":"Question","name":"¿Qué es una abstención y cómo se cuenta?","acceptedAnswer":{"@type":"Answer","text":"Es una vela–serie en la que el analizador no emite lectura porque la geometría no alcanza, y lleva su motivo escrito. No cuenta como acierto ni como fallo y no entra en el denominador del 65,42 %. La ventana histórica 2023-2026 registra 87.301 abstenciones, aparte de las 1.291 lecturas conservadas. La corrida diaria del 18-12-2026 tuvo 77 abstenciones de 80 instrumentos; ese archivo es un retrato diario distinto y no se suma a la muestra."}},{"@type":"Question","name":"¿Qué es el Holdout V5?","acceptedAnswer":{"@type":"Answer","text":"Es el tramo de validación final. Está intacto y cerrado hasta el 15-01-2027: no se usó para calcular las cifras publicadas y no se abre antes de esa fecha. La muestra principal es anterior y separada."}},{"@type":"Question","name":"¿Cómo pido el aviso de apertura?","acceptedAnswer":{"@type":"Answer","text":"Escríbeme por WhatsApp al +56 9 4097 1660 o por correo a contacto@umbralfinance.com. Te aviso una sola vez cuando abra. El sitio no tiene formularios ni cookies. Solo cuenta las visitas con un medidor sin cookies (GoatCounter) para un panel privado, y no usa listas de terceros."}}]}]}
 </script>
@@ -62,6 +63,23 @@
   </svg>
 </div>
 <div class="grain" aria-hidden="true"></div>
+
+<div class="marca3d" aria-hidden="true">
+  <div class="marca3d__pieza">
+    <svg class="marca3d__capa marca3d__capa--izq" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+      <defs><linearGradient id="m3d-izq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f2eb" stop-opacity=".11"/><stop offset=".55" stop-color="#f5f2eb" stop-opacity=".05"/><stop offset="1" stop-color="#f5f2eb" stop-opacity=".018"/></linearGradient></defs>
+      <path d="M6 52 L24 12 L36 12 L18 52 Z" fill="url(#m3d-izq)" stroke="#f5f2eb" stroke-opacity=".10" stroke-width=".3"/>
+    </svg>
+    <svg class="marca3d__capa marca3d__capa--linea" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+      <defs><linearGradient id="m3d-linea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4921c" stop-opacity=".34"/><stop offset=".6" stop-color="#f4921c" stop-opacity=".19"/><stop offset="1" stop-color="#f4921c" stop-opacity=".1"/></linearGradient></defs>
+      <path d="M37 12 L43 12 L25 52 L19 52 Z" fill="url(#m3d-linea)" stroke="#f4921c" stroke-opacity=".14" stroke-width=".25"/>
+    </svg>
+    <svg class="marca3d__capa marca3d__capa--der" viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+      <defs><linearGradient id="m3d-der" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f2eb" stop-opacity=".075"/><stop offset=".55" stop-color="#f5f2eb" stop-opacity=".032"/><stop offset="1" stop-color="#f5f2eb" stop-opacity=".012"/></linearGradient></defs>
+      <path d="M44 12 L60 12 L42 52 L26 52 Z" fill="url(#m3d-der)" stroke="#f5f2eb" stroke-opacity=".08" stroke-width=".3"/>
+    </svg>
+  </div>
+</div>
 
 <div class="telemetry" aria-hidden="true"><span class="telemetry__fill"></span><span class="telemetry__ticks"></span></div>
 
@@ -569,6 +587,7 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="umbral.js"></script>
+<script src="logo-3d.js" defer></script>
 <script data-goatcounter="https://umbralfinance.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
