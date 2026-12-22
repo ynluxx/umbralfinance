@@ -1,0 +1,70 @@
+/* Marca de agua 3D: el logo real de Umbral (dos planos inclinados y la línea
+   ámbar) separado en tres capas con profundidad distinta. Solo CSS 3D y
+   transformaciones: nada de WebGL. Vive detrás del contenido (z-index 0) y
+   se mueve con el scroll y, en escritorio, con el puntero.
+   Colores de marca: tinta #161513, ámbar #f4921c, crema #f5f2eb. */
+.marca3d{position:fixed;inset:0;z-index:0;overflow:hidden;contain:strict;pointer-events:none;user-select:none;-webkit-user-select:none;
+  perspective:1100px;perspective-origin:50% 42%;--px:0;--py:0;--sp:0}
+.marca3d__pieza{position:absolute;left:52%;top:46%;width:clamp(360px,72vmin,720px);aspect-ratio:1/1;
+  transform-style:preserve-3d;will-change:transform;
+  transform:translate3d(-50%,calc(-50% + var(--sp) * -36px),0)
+    rotateX(calc(7deg + var(--py) * 5deg + var(--sp) * -3deg))
+    rotateY(calc(-15deg + var(--px) * 9deg))}
+/* Luz suave detrás de los planos, como un foco bajo. */
+.marca3d__pieza::before{content:"";position:absolute;inset:4%;border-radius:50%;
+  background:radial-gradient(circle at 50% 48%,rgba(244,146,28,.09),rgba(244,146,28,0) 64%);
+  filter:blur(26px);transform:translateZ(-90px)}
+.marca3d__capa{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+/* Plano izquierdo: capa lejana, más lenta, con blur y algo menos de luz. */
+.marca3d__capa--izq{opacity:.9;
+  transform:translate3d(calc(var(--px) * -16px),calc(var(--py) * -9px + var(--sp) * -44px),-48px) rotateY(-11deg);
+  filter:blur(1.3px) drop-shadow(0 24px 30px rgba(0,0,0,.5))}
+/* Línea ámbar: capa media, nítida, con un halo corto. */
+.marca3d__capa--linea{
+  transform:translate3d(calc(var(--px) * 4px),calc(var(--py) * 3px + var(--sp) * -62px),16px);
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(244,146,28,.28))}
+/* Plano derecho: capa cercana, más rápida y con sombra más larga. */
+.marca3d__capa--der{
+  transform:translate3d(calc(var(--px) * 20px),calc(var(--py) * 11px + var(--sp) * -84px),62px) rotateY(10deg);
+  filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}
+
+/* Fondos oscuros semitransparentes: dejan ver la marca detrás sin perder la
+   atmósfera ni la legibilidad. La hoja clara de medición sigue opaca. */
+.hero{background:transparent}
+.hero::before{background:radial-gradient(90% 70% at 72% 28%,rgba(244,146,28,.14),transparent 62%),radial-gradient(60% 55% at 12% 88%,rgba(245,242,235,.05),transparent 70%),linear-gradient(180deg,rgba(18,17,14,.5) 0%,rgba(22,21,19,.3) 55%,rgba(15,14,12,.62) 100%)}
+.hero::after{background:linear-gradient(90deg,rgba(16,15,13,.78) 0%,rgba(16,15,13,.56) 34%,rgba(16,15,13,.1) 62%,rgba(16,15,13,.34) 100%),linear-gradient(180deg,rgba(16,15,13,.34) 0%,transparent 22%,transparent 72%,rgba(15,14,12,.72) 100%)}
+.scope{background:linear-gradient(180deg,rgba(22,21,19,.42) 0%,rgba(19,18,16,.52) 100%)}
+.product{background:radial-gradient(75% 55% at 82% 12%,rgba(244,146,28,.11),transparent 60%),linear-gradient(180deg,rgba(20,19,17,.46) 0%,rgba(23,22,19,.54) 60%,rgba(19,18,16,.6) 100%)}
+.who{background:linear-gradient(180deg,rgba(20,19,17,.5),rgba(23,22,19,.56))}
+
+/* Celulares y pantallas angostas: pieza más chica, sin sombras largas y con
+   un solo desenfoque leve en la capa lejana. Sin puntero: solo scroll. */
+@media (max-width:900px){
+  .hero::after{background:linear-gradient(180deg,rgba(16,15,13,.62) 0%,rgba(16,15,13,.34) 30%,rgba(16,15,13,.56) 70%,rgba(15,14,12,.9) 100%)}
+}
+@media (max-width:700px){
+  .marca3d{perspective:820px;perspective-origin:50% 30%}
+  .marca3d__pieza{left:50%;top:31%;width:min(118vw,520px);
+    transform:translate3d(-50%,calc(-50% + var(--sp) * -26px),0) rotateX(6deg) rotateY(-12deg)}
+  .marca3d__pieza::before{display:none}
+  .marca3d__capa--izq{opacity:.85;filter:blur(1px);
+    transform:translate3d(0,calc(var(--sp) * -30px),-34px) rotateY(-8deg)}
+  .marca3d__capa--linea{filter:none;transform:translate3d(0,calc(var(--sp) * -42px),10px)}
+  .marca3d__capa--der{filter:none;transform:translate3d(0,calc(var(--sp) * -56px),44px) rotateY(7deg)}
+}
+
+/* Movimiento reducido: logo quieto, sin perspectiva animada ni variables. */
+@media (prefers-reduced-motion:reduce){
+  .marca3d__pieza{will-change:auto;transform:translate3d(-50%,-50%,0) rotateX(7deg) rotateY(-15deg)}
+  .marca3d__capa--izq{transform:translate3d(0,0,-48px) rotateY(-11deg)}
+  .marca3d__capa--linea{transform:translate3d(0,0,16px)}
+  .marca3d__capa--der{transform:translate3d(0,0,62px) rotateY(10deg)}
+}
+
+/* Sin transparencia si el sistema lo pide: fuera desenfoques. */
+@media (prefers-reduced-transparency:reduce){
+  .marca3d__pieza::before{display:none}
+  .marca3d__capa{filter:none}
+}
+
+@media print{.marca3d{display:none!important}}
